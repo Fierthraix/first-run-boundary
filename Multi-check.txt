@@ -1,0 +1,243 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Stock Lean release. Imports FirstBoundary, using bundled Init only.
+bbeb01f52a4422d7843e4e143876d97a4f6d8442a0e752e7430df88e30fdde42  FirstBoundary.lean
+20599cee94147708db291d3aa7a626f91e6ac93cd7d15e3e939c2ae98582b569  MultiBoundary.lean
+First.Gap.Observe.fits_iff (N : Nat) (s : List First.Seq) (v : First.Seq) :
+  First.Gap.Observe.fits N s v = true ↔
+    ∃ x, First.Gap.Observe.Built s x ∧ ∃ a, a ≠ 0 ∧ ∀ (n : Nat), n ≤ N → x n = a * v n
+First.Gap.stabilize (f : First.Seq) (d : Nat) : ∃ M, ∀ (N : Nat), M ≤ N → First.Gap.gain f N d = First.Gap.width f d
+First.Gap.uniform (f : First.Seq) (b : Nat) :
+  (∀ (N d : Nat), First.Gap.gain f N d ≤ b) ↔ ∃ j k, j + k = b ∧ First.Gap.Dep f j k
+First.Gap.one_defect (f : First.Seq) (b : Nat) :
+  (∀ (N : Nat), First.Gap.gain f N b ≤ b) ↔ ∀ (N d : Nat), First.Gap.gain f N d ≤ b
+First.Gap.run_boundary (R : First.Rule) : First.PRec (First.byRuns R) ↔ ∃ b, ∀ (N d : Nat), First.Gap.runGain R N d ≤ b
+First.Gap.run_flat (R : First.Rule) :
+  First.PRec (First.byRuns R) ↔ ∃ c D, ∀ (d : Nat), D ≤ d → ∃ M, ∀ (N : Nat), M ≤ N → First.Gap.runGain R N d = c
+First.Gap.run_full (R : First.Rule) :
+  ¬First.PRec (First.byRuns R) ↔ ∀ (d : Nat), ∃ M, ∀ (N : Nat), M ≤ N → First.Gap.runGain R N d = d + 1
+First.Gap.run_cut (R : First.Rule) : First.PRec (First.byRuns R) ↔ ∃ b, ∀ (N : Nat), First.Gap.runGain R N b ≤ b
+First.Gap.bounded_rules (R : First.Rule) (B : Nat) (hb : ∀ (n : Nat), First.byRuns R n ≤ ↑B) :
+  First.PRec (First.byRuns R) ↔ First.Gap.Repeats (First.byRuns R)
+First.Gap.gain_congr {f g : First.Seq} (N d : Nat) (h : ∀ (n : Nat), n ≤ N + d → f n = g n) :
+  First.Gap.gain f N d = First.Gap.gain g N d
+First.Gap.full_window (D B L : Nat) :
+  ∃ u,
+    First.PRec (First.byRuns (First.onlyFirst u)) ∧
+      ∃ M,
+        B ≤ M ∧ ∀ (N : Nat), M ≤ N → N ≤ M + L → ∀ (d : Nat), d ≤ D → First.Gap.runGain (First.onlyFirst u) N d = d + 1
+First.Gap.no_local_decision (judge : First.Rule → Bool)
+  (correct : ∀ (R : First.Rule), judge R = true ↔ First.PRec (First.byRuns R)) (R : First.Rule) :
+  ¬∃ B, ∀ (S : First.Rule), (∀ (t : List Nat), t.sum ≤ B → S t = R t) → judge S = judge R
+First.Gap.opposite_rules (R : First.Rule) (B : Nat) :
+  ∃ S T,
+    (∀ (t : List Nat), t.sum ≤ B → S t = R t ∧ T t = R t) ∧ First.PRec (First.byRuns S) ∧ ¬First.PRec (First.byRuns T)
+First.Gap.unpack_blocks (w : First.Word) : First.Gap.unpack (First.Gap.blocks w) = w
+First.Gap.all_word_rules (P : First.Word → Bool) :
+  (First.Gap.byLabels fun t => P (First.Gap.unpack t)) = First.Gap.byWord P
+First.Gap.labelled_boundary (R : First.Gap.LabelRule) :
+  First.PRec (First.Gap.byLabels R) ↔ ∃ b, ∀ (N d : Nat), First.Gap.labelledGain R N d ≤ b
+First.Gap.labelled_full (R : First.Gap.LabelRule) :
+  ¬First.PRec (First.Gap.byLabels R) ↔ ∀ (d : Nat), ∃ M, ∀ (N : Nat), M ≤ N → First.Gap.labelledGain R N d = d + 1
+First.Gap.labelled_flat (R : First.Gap.LabelRule) :
+  First.PRec (First.Gap.byLabels R) ↔
+    ∃ c D, ∀ (d : Nat), D ≤ d → ∃ M, ∀ (N : Nat), M ≤ N → First.Gap.labelledGain R N d = c
+First.Gap.row_boundary (allow : First.Row → Nat → Bool) :
+  First.PRec (First.Gap.byLabels (First.Gap.eachRow allow)) ↔
+    ∃ b, ∀ (N : Nat), First.Gap.labelledGain (First.Gap.eachRow allow) N b ≤ b
+First.Gap.stretch_formula (d : Nat) (hd : 0 < d) (R : First.Rule) :
+  First.byRuns (First.Gap.onScale d R) = First.Gap.insertZeros d (First.byRuns R)
+First.Gap.dilation_iff (f : First.Seq) (d : Nat) (hd : 0 < d) : First.PRec (First.Gap.insertZeros d f) ↔ First.PRec f
+First.Gap.all_lengths_iff (d : Nat) (hd : 0 < d) (R : First.Rule) :
+  First.PRec (First.byRuns (First.Gap.onScale d R)) ↔ First.PRec (First.byRuns R)
+First.Gap.multiples_boundary (d : Nat) (hd : 0 < d) (u : Nat → Bool) :
+  First.PRec (First.byRuns (First.Gap.multiplesWith d u)) ↔ First.Periodic fun r => u (d * r)
+First.Gap.same_difficulty (d : Nat) (hd : 0 < d) (a : Nat → Nat → Bool) :
+  First.PRec (First.byRuns (First.Gap.onScale d (First.onlyFirst (First.Search.encode a)))) ↔
+    ∃ b, ∀ (i : Nat), a b i = true
+First.Gap.all_even_first_twice_square :
+  ¬First.PRec (First.byRuns (First.Gap.multiplesWith 2 fun r => First.squares (r / 2)))
+First.Gap.resolution_iff (m : Nat) (hm : 0 < m) (R : Nat → First.Rule) :
+  First.PRec (First.byRuns (First.Gap.resolution m R)) ↔ First.Gap.Repeats fun d => First.byRuns (R d) m
+First.Gap.gate_iff (m : Nat) (hm : 0 < m) (R : First.Rule) (hR : 0 < First.byRuns R m) (u : Nat → Bool) :
+  First.PRec (First.byRuns (First.Gap.gated m R u)) ↔ First.Periodic u
+First.Gap.half_count (u : Nat → Bool) (n : Nat) (hn : 0 < n) :
+  First.byRuns (First.Gap.halfWidth u) n = if (n % 2 == 0 && u (n / 2)) = true then 2 else 0
+First.Gap.half_boundary (u : Nat → Bool) : First.PRec (First.byRuns (First.Gap.halfWidth u)) ↔ First.Periodic u
+First.Gap.half_squares : ¬First.PRec (First.byRuns (First.Gap.halfWidth First.squares))
+First.Gap.half_odd : First.PRec (First.byRuns (First.Gap.halfWidth fun r => r % 2 == 1))
+'First.Gap.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.Span.widen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.Span.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.Dep.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.lower_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.translated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.Span.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.Dep.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.upward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.Lift.left' does not depend on any axioms
+'First.Gap.Lift.widen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.Lift.bottom' depends on axioms: [propext, Quot.sound]
+'First.Gap.next_silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.all_silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.Track.zero' does not depend on any axioms
+'First.Gap.Track.plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.Track.scale' does not depend on any axioms
+'First.Gap.Lift.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.Track.poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.translate_poly' does not depend on any axioms
+'First.Gap.track_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.track_past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.dep_of_prec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.ToRec.lower_zero' depends on axioms: [propext, Quot.sound]
+'First.Gap.ToRec.lower_add' depends on axioms: [propext]
+'First.Gap.ToRec.lower_scale' depends on axioms: [propext]
+'First.Gap.ToRec.lower_often' depends on axioms: [propext, Quot.sound]
+'First.Gap.ToRec.delta_poly' does not depend on any axioms
+'First.Gap.ToRec.delta_lower' depends on axioms: [propext, Quot.sound]
+'First.Gap.ToRec.eval_delta' depends on axioms: [propext, Quot.sound]
+'First.Gap.ToRec.eval_add' depends on axioms: [propext, Quot.sound]
+'First.Gap.ToRec.eval_scale' depends on axioms: [propext, Quot.sound]
+'First.Gap.ToRec.collect' depends on axioms: [propext, Quot.sound]
+'First.Gap.ToRec.eval_succ' depends on axioms: [propext]
+'First.Gap.ToRec.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.ToRec.earlier' depends on axioms: [propext, Quot.sound]
+'First.Gap.ToRec.recurrence' depends on axioms: [propext, Quot.sound]
+'First.Gap.prec_of_dep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.Observe.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.Observe.eliminate' depends on axioms: [propext, Quot.sound]
+'First.Gap.Observe.empty' depends on axioms: [propext]
+'First.Gap.Observe.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.Observe.cell' depends on axioms: [propext, Quot.sound]
+'First.Gap.Observe.cover' depends on axioms: [propext, Quot.sound]
+'First.Gap.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.Observe.insert' depends on axioms: [propext]
+'First.Gap.Observe.discard' depends on axioms: [propext]
+'First.Gap.Observe.skip_iff' depends on axioms: [propext]
+'First.Gap.Observe.lift_project' depends on axioms: [propext, Quot.sound]
+'First.Gap.Observe.pivot_iff' depends on axioms: [propext, Quot.sound]
+'First.Gap.Observe.no_columns' depends on axioms: [propext]
+'First.Gap.Observe.sweep_iff' depends on axioms: [propext, Quot.sound]
+'First.Gap.Observe.fits_iff' depends on axioms: [propext, Quot.sound]
+'First.Stair.empty_count' depends on axioms: [propext, Quot.sound]
+'First.Stair.peel_column' depends on axioms: [propext, Quot.sound]
+'First.Stair.peel_row' depends on axioms: [propext, Quot.sound]
+'First.Stair.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Stair.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Stair.eventually_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.Bounded.past' depends on axioms: [propext, Quot.sound]
+'First.Gap.Bounded.at_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.bounded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.mem_earlier' depends on axioms: [propext, Quot.sound]
+'First.Gap.built_iff' depends on axioms: [propext, Quot.sound]
+'First.Gap.test_iff' depends on axioms: [propext, Quot.sound]
+'First.Gap.pass' depends on axioms: [propext, Quot.sound]
+'First.Gap.settle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.settle_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.stabilize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.yes_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.no_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.filter_compare' depends on axioms: [propext, Quot.sound]
+'First.Gap.gain_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.bounded_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.full_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.flat_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.run_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.run_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.run_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.one_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.run_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.bounded_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.Clock.past_eventually' depends on axioms: [propext, Quot.sound]
+'First.Gap.Clock.prec_eventually' depends on axioms: [propext, Quot.sound]
+'First.Gap.Clock.iter' depends on axioms: [propext, Quot.sound]
+'First.Gap.sampled_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.resample_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.stretch_nil' does not depend on any axioms
+'First.Gap.stretch_cons' depends on axioms: [propext]
+'First.Gap.stretch_append' depends on axioms: [propext]
+'First.Gap.stretch_singleton' depends on axioms: [propext]
+'First.Gap.stretch_count' depends on axioms: [propext, Quot.sound]
+'First.Gap.stretch_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.contract_ballot' depends on axioms: [propext, Quot.sound]
+'First.Gap.within_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.stretch_ballot_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.stretch_ballot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.stretch_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.Inflate.skip' depends on axioms: [propext, Quot.sound]
+'First.Gap.Inflate.first' depends on axioms: [propext, Quot.sound]
+'First.Gap.Inflate.cons' depends on axioms: [propext]
+'First.Gap.Inflate.scale_remaining' depends on axioms: [propext, Quot.sound]
+'First.Gap.lengths_stretch' depends on axioms: [propext, Quot.sound]
+'First.Gap.Inflate.head' depends on axioms: [propext, Quot.sound]
+'First.Gap.Inflate.cut' depends on axioms: [propext, Quot.sound]
+'First.Gap.Inflate.glue' depends on axioms: [propext]
+'First.Gap.Inflate.reps' depends on axioms: [propext]
+'First.Gap.Inflate.block' depends on axioms: [propext]
+'First.Gap.stretch_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.undilate' depends on axioms: [propext]
+'First.Gap.onScale_dilate' depends on axioms: [propext]
+'First.Gap.onScale_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.stretch_filter_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.stretch_filter_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.stretch_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.offScale_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.Dilation.at_multiple' depends on axioms: [propext]
+'First.Gap.Dilation.off' depends on axioms: [propext]
+'First.Gap.Dilation.sample_poly' does not depend on any axioms
+'First.Gap.Dilation.lift_poly' depends on axioms: [propext, Quot.sound]
+'First.Gap.Dilation.sample_past' depends on axioms: [propext, Quot.sound]
+'First.Gap.Dilation.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.Dilation.insert_add' depends on axioms: [propext]
+'First.Gap.Dilation.lift_past' depends on axioms: [propext, Quot.sound]
+'First.Gap.Dilation.up' depends on axioms: [propext, Quot.sound]
+'First.Gap.dilation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.rest_sum' depends on axioms: [propext, Quot.sound]
+'First.Gap.profile_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.replace_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.rule_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.rule_bound' depends on axioms: [propext]
+'First.Gap.resolution_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.resolution_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.gate_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.gate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.stretch_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.all_lengths_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.all_multiples_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.all_multiples_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.all_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.same_difficulty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.divisible_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.original_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.multiples_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.all_even_first_twice_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.two_templates' does not depend on any axioms
+'First.Gap.half_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.half_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.half_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.half_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.rational_pivot' does not depend on any axioms
+'First.Gap.single_gain' does not depend on any axioms
+'First.Gap.pair_gain' does not depend on any axioms
+'First.Gap.Prefix.carry' depends on axioms: [propext, Quot.sound]
+'First.Gap.Prefix.transfer' depends on axioms: [propext, Quot.sound]
+'First.Gap.gain_congr' depends on axioms: [propext, Quot.sound]
+'First.Gap.full_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.full_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.arbitrary_finite_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.finish_forget' depends on axioms: [propext]
+'First.Gap.blocks_forget' depends on axioms: [propext]
+'First.Gap.unpack_finish' depends on axioms: [propext]
+'First.Gap.unpack_blocks' depends on axioms: [propext]
+'First.Gap.forget_rule' depends on axioms: [propext, Quot.sound]
+'First.Gap.all_word_rules' depends on axioms: [propext, Quot.sound]
+'First.Gap.labelled_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.labelled_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.labelled_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.row_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.splice_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.opposite_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Gap.no_local_decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified all 175 axiom reports.

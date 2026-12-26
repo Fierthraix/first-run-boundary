@@ -1,4 +1,27 @@
-# Exactly which first-run length sets preserve P-recursiveness?
+# Which run restrictions preserve polynomial recurrences?
+
+**A rank criterion for any rule on the runs of a three-row rectangular standard Young tableau.** The rule may compare runs, inspect their order or treat the three rows differently.
+
+[Main argument](Multi-run.md) · [Lean proof](MultiBoundary.lean) · [Verification report](Multi-check.txt) · [Exact experiments](Rank-tests.txt)
+
+For a fixed rule, let $a_n$ count the accepted tableaux of width $n$. P-recursive means that the counts satisfy a nontrivial linear recurrence with polynomial coefficients for all sufficiently large widths.
+
+Build columns $n^k a_{n+j}$ for nonnegative $j,k$, using rows $0\le n\le N$. Start with $a_n$, then add columns in groups of increasing total degree $d=j+k$. Let the **gain** be the number of new independent columns contributed by a group.
+
+* **P-recursive** if and only if one constant bounds the gain for every finite table. At every sufficiently high degree the gain settles, as more rows are included, at a value independent of the degree. This value may be smaller than the uniform bound.
+* **Non-P-recursive** if and only if each degree $d$ eventually contributes all $d+1$ possible columns as more rows are included.
+
+These are `First.Gap.labelled_boundary`, `labelled_flat` and `labelled_full`. The criterion requires statements about arbitrarily large tables. Lean also proves that finite interrogation of an unrestricted rule cannot decide the answer, and that a P-recursive example can imitate maximum gains for arbitrarily long finite windows.
+
+## Two direct multi-run classifications
+
+1. Require **every run length to be divisible by $q$**, with $q>0$, and the first length to belong to a fixed set $S$. The count is P-recursive exactly when membership in $S$ along $q,2q,3q,\ldots$ eventually repeats. Every run even works. Every run even with the first twice a square fails.
+2. Fix a base width and allow a different collection of templates at each positive integer scale. Stretch every letter of each accepted template by that scale. The counts are P-recursive exactly when **the numbers of accepted base tableaux** eventually repeat.
+
+These results address [Niu’s Question 16](https://arxiv.org/pdf/2610.03038#page=11). The general theorem classifies the resulting sequences by rank growth. Finding structural tests for every family of rules directly from the allowed lengths remains open. See the [scope and prior work](Multi-run.md#prior-work-and-limits).
+
+## The first-run classification
+
 
 **A fixed set works exactly when membership eventually repeats.** This holds for standard Young tableaux with three rows of equal length and no conditions on later runs.
 
@@ -23,7 +46,7 @@ At width three, 21 of the 42 tableaux begin with one top-row entry, 16 begin wit
 
 For squares the gaps between successive allowed lengths grow without bound. More strongly, **no finite initial observations decide this question**. Whatever the original rule and cutoff, two rules agreeing with it through the cutoff reproduce all those counts and have opposite recurrence behaviour (`First.opposite_extensions`).
 
-## Why this addresses Question 16
+### First-run context
 
 [Tong Niu, Question 16, p. 11](https://arxiv.org/pdf/2610.03038#page=11) asks where the boundary lies between restrictions on the first run and on all runs. [Niu's Theorem 2](https://arxiv.org/pdf/2610.03038#page=2) treats an even first run. A count of the runs inspected cannot be the whole boundary. A single test already gives both behaviours.
 
@@ -31,7 +54,7 @@ There is also a general reduction. Take **any fixed Boolean rule on the entire o
 
 The reduction searches through finite lists of candidate recurrences. It preserves the answer, with no guarantee of preserving counts or efficiency. In particular it gives no simple structural criterion for a new rule applied to every run. The all-runs examples in [Vincent Zhu's paper](https://arxiv.org/abs/2612.33707) are external results. The present proof neither uses them nor verifies them. This repository makes no claim of priority or of a complete structural classification for all variations of Question 16.
 
-## What Lean checks
+### What the first file checks
 
 The source [FirstBoundary.lean](FirstBoundary.lean) uses only Lean's implicit Init library. It constructs duplicate-free lists of ballot words, proves the first-run counting formula by induction and proves both directions of the recurrence theorem. The ballot word lists, in increasing label order, the rows containing each label. See [the proof guide](Proof.md) for the bijection and the operator argument. [The literature note](Notes.md) gives an independent classical derivation of the same first-run theorem and identifies prior ingredients.
 
@@ -52,20 +75,26 @@ Here `Periodic` means eventual periodicity, with positive period. `PRec` uses in
 
 ## Reproduce the verification
 
-Use stock Lean 4.24.0, pinned by [lean-toolchain](lean-toolchain), and Python 3 with only its standard library. The reference build uses the arm64 macOS release at commit `797c613eb9b6d4ec95db23e3e00af9ac6657f24b`. No mathlib version or download is required.
+Use stock Lean 4.24.0, pinned by [lean-toolchain](lean-toolchain), and Python 3.8 or later on macOS or Linux. The reference build uses the arm64 macOS release at commit `797c613eb9b6d4ec95db23e3e00af9ac6657f24b`. Both files use only Lean's bundled Init and this repository. No mathlib dependency is needed.
 
 ~~~sh
 set -e
 lean --version
-lean -j1 -M 1400 -o FirstBoundary.olean FirstBoundary.lean > local-check.txt 2>&1
-python3 -B audit.py local-check.txt
+mkdir -p build
+lean -j1 -M 1400 -o build/FirstBoundary.olean FirstBoundary.lean > build/first.log 2>&1
+LEAN_PATH="$PWD/build" lean -j1 -M 1450 -o build/MultiBoundary.olean MultiBoundary.lean > build/multi.log 2>&1
+python3 -B audit.py build/first.log
+python3 -B audit.py build/multi.log MultiBoundary
 python3 -B check_small.py
+python3 -B check_rank.py
+python3 -B check_rank.py --json > build/ranks.json
+cmp build/ranks.json Rank-certificates.json
 shasum -a 256 -c SHA256SUMS
 ~~~
 
-The single source contains 219 named proofs. The inspection section pairs each with a `#print axioms` check. [Lean-check.txt](Lean-check.txt) records the stock build. The audit allows only `propext`, `Classical.choice` and `Quot.sound` and checks every named theorem against its report.
+[Lean-check.txt](Lean-check.txt) and [Multi-check.txt](Multi-check.txt) record all 219 first-file and 175 second-file theorem reports, 394 in total. The audit pairs every named theorem with its `#print axioms` output and permits only `propext`, `Classical.choice` and `Quot.sound`.
 
-The Python checks are independent finite tests. They enumerate increasing row fillings through width five, compare all first-run counts through width 32, check 37 masks and test the transform identities on a basis through degree 32. Lean does not use these tests as evidence. The explicit two-sided inverse in Python is an additional finite check. Lean uses injectivity and operator identities.
+The independent Python checks enumerate increasing row fillings through width five, compare all first-run counts through width 32, check 37 masks and test the transform identities through degree 32. They also verify [finite rank certificates](Rank-certificates.json) for eleven run restrictions at six degrees. Lean uses no numerical tests as premises. The explicit two-sided inverse in Python is an additional finite check. The first-run Lean argument uses injectivity and operator identities instead.
 
 ## Credit and licence
 

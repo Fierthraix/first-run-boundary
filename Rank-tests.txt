@@ -1,0 +1,34 @@
+Exact finite ranks over Q for n^k a(n+j), ordered by (j+k,j).
+Rows n=0..27. Widths through 32. Columns j+k <= d.
+The final column gives the d=5 witness determinant modulo 1000000007
+Rule            d=0 d=1 d=2 d=3 d=4 d=5    det mod p
+Columns           1   3   6  10  15  21
+unrestricted      1   3   6   9  12  15     18871468
+first square      1   3   6  10  15  21    273311720
+first odd         1   3   6  10  15  21    570958864
+first 2 odd       1   3   6  10  15  21    619544682
+first 3 odd       1   3   6  10  15  21    680559136
+first 4 odd       1   3   6  10  15  21    266960490
+all odd           1   3   6  10  15  21     39714998
+all even          1   3   6  10  14  18    933249064
+first >=2         1   3   6  10  14  17    304532346
+first 2 >=2       1   3   6  10  15  19     52942504
+all >=2           1   3   6  10  15  21    734136263
+New columns at each total degree on these rows
+unrestricted      1   2   3   3   3   3
+first square      1   2   3   4   5   6
+first odd         1   2   3   4   5   6
+first 2 odd       1   2   3   4   5   6
+first 3 odd       1   2   3   4   5   6
+first 4 odd       1   2   3   4   5   6
+all odd           1   2   3   4   5   6
+all even          1   2   3   4   4   4
+first >=2         1   2   3   4   4   3
+first 2 >=2       1   2   3   4   5   4
+all >=2           1   2   3   4   5   6
+First m tests the first m runs present, globally in the row word.
+All rules matched direct row fillings through width 5.
+Hook counts, first odd, first square and all even matched through width 32.
+Use --json for counts and every witness in determinant order.
+Finite ranks give lower bounds on infinite ranks only.
+These tests alone do not establish eventual recurrence or its failure.

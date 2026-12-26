@@ -4,8 +4,8 @@ import re
 import sys
 
 module = sys.argv[2] if len(sys.argv) > 2 else 'FirstBoundary'
-if module != "FirstBoundary":
-    raise SystemExit('Expected FirstBoundary')
+if module not in ("FirstBoundary", "MultiBoundary"):
+    raise SystemExit('Expected FirstBoundary or MultiBoundary')
 source = Path(module + '.lean').read_text()
 log = Path(sys.argv[1]).read_text()
 if any(x in log for x in ('sorryAx', 'warning:', 'error:', 'failed to ')):
@@ -26,7 +26,7 @@ inspections = re.findall(r'^#print axioms (\S+)', source, re.M)
 if stack or inspections != names or not names or len(set(names)) != len(names):
     raise SystemExit("Incomplete or duplicate inspections")
 reports = re.findall(
-    r"^'(?:_private\.FirstBoundary\.\d+\.)?(First\.[^']+)' "
+    rf"^'(?:_private\.{module}\.\d+\.)?(First\.[^']+)' "
     r"(?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)$", log, re.M)
 if sorted(n for n,_ in reports) != sorted(names):
     raise SystemExit("Axiom reports do not match the source")
