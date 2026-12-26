@@ -1,5 +1,17 @@
 # Which run restrictions preserve polynomial recurrences?
 
+**An exact way to generate the run restrictions whose three-row tableau counts satisfy polynomial recurrences.** Start with a finite prefix. Learn a list of linear tests by integer elimination. Then try each possible extension of the allowed lengths, one width at a time.
+
+[Proof and scope](Uniform-runs.md) · [Lean source](UniformRuns.lean) · [Verification report](Uniform-check.txt) · [Exact experiments](Mask-tests.txt)
+
+* **One common allowed set.** Every successful set comes from a finite seed that leaves exactly one possible next bit forever. The successful sets are exactly countably infinite. The odd/even counts alone recover the entire set. On any infinite set of positions, even just the squares, there is a pattern of decisions that forces failure despite finitely many mistakes and arbitrary choices elsewhere.
+* **Three separate row sets.** Every successful triple follows a path in one of a family of trees indexed by four integers. The eight choices at each width give at most five different totals. After training, at most one total passes, and all choices giving it stay available at that step.
+* **A quantitative bound.** Fix a prefix through $B$ and order and degree bounds $r,d$. At most $2^{(r+1)(d+1)-1}$ common sets can satisfy such a recurrence with a nonzero leading coefficient at every width after $B$. This holds with no bound on coefficient sizes.
+
+See `First.Uniform.Capacity.generator_classification`, `First.RowSteps.row_classification` and `First.Uniform.Capacity.coefficient_free_bound`. This answers [Niu’s Question 16](https://arxiv.org/pdf/2610.03038#page=11) in terms of generation from finite information. Each step is finite, but a seed must work at **every** subsequent width. A finite prefix cannot certify success. For arbitrary run predicates there is also an exact criterion on their totals.
+
+## Rank growth for arbitrary run rules
+
 **A rank criterion for any rule on the runs of a three-row rectangular standard Young tableau.** The rule may compare runs, inspect their order or treat the three rows differently.
 
 [Main argument](Multi-run.md) · [Lean proof](MultiBoundary.lean) · [Verification report](Multi-check.txt) · [Exact experiments](Rank-tests.txt)
@@ -18,7 +30,7 @@ These are `First.Gap.labelled_boundary`, `labelled_flat` and `labelled_full`. Th
 1. Require **every run length to be divisible by $q$**, with $q>0$, and the first length to belong to a fixed set $S$. The count is P-recursive exactly when membership in $S$ along $q,2q,3q,\ldots$ eventually repeats. Every run even works. Every run even with the first twice a square fails.
 2. Fix a base width and allow a different collection of templates at each positive integer scale. Stretch every letter of each accepted template by that scale. The counts are P-recursive exactly when **the numbers of accepted base tableaux** eventually repeat.
 
-These results address [Niu’s Question 16](https://arxiv.org/pdf/2610.03038#page=11). The general theorem classifies the resulting sequences by rank growth. Finding structural tests for every family of rules directly from the allowed lengths remains open. See the [scope and prior work](Multi-run.md#prior-work-and-limits).
+These results address [Niu’s Question 16](https://arxiv.org/pdf/2610.03038#page=11). The general theorem classifies the resulting sequences by rank growth. The finite-seed approach above adds explicit tests on the choices of lengths. A simpler arithmetic description remains open. See the [scope and prior work](Multi-run.md#prior-work-and-limits).
 
 ## The first-run classification
 
@@ -75,7 +87,7 @@ Here `Periodic` means eventual periodicity, with positive period. `PRec` uses in
 
 ## Reproduce the verification
 
-Use stock Lean 4.24.0, pinned by [lean-toolchain](lean-toolchain), and Python 3.8 or later on macOS or Linux. The reference build uses the arm64 macOS release at commit `797c613eb9b6d4ec95db23e3e00af9ac6657f24b`. Both files use only Lean's bundled Init and this repository. No mathlib dependency is needed.
+Use stock Lean 4.24.0, pinned by [lean-toolchain](lean-toolchain), and Python 3.8 or later on macOS or Linux. The reference build uses the arm64 macOS release at commit `797c613eb9b6d4ec95db23e3e00af9ac6657f24b`. All three files use only Lean's bundled Init and this repository. No mathlib dependency is needed.
 
 ~~~sh
 set -e
@@ -83,16 +95,20 @@ lean --version
 mkdir -p build
 lean -j1 -M 1400 -o build/FirstBoundary.olean FirstBoundary.lean > build/first.log 2>&1
 LEAN_PATH="$PWD/build" lean -j1 -M 1450 -o build/MultiBoundary.olean MultiBoundary.lean > build/multi.log 2>&1
+LEAN_PATH="$PWD/build" lean -j1 -M 1400 -o build/UniformRuns.olean UniformRuns.lean > build/uniform.log 2>&1
 python3 -B audit.py build/first.log
 python3 -B audit.py build/multi.log MultiBoundary
+python3 -B audit.py build/uniform.log UniformRuns
 python3 -B check_small.py
 python3 -B check_rank.py
 python3 -B check_rank.py --json > build/ranks.json
 cmp build/ranks.json Rank-certificates.json
+{ python3 -B check_masks.py && python3 -B check_rows.py && python3 -B check_training.py; } > build/masks.txt
+cmp build/masks.txt Mask-tests.txt
 shasum -a 256 -c SHA256SUMS
 ~~~
 
-[Lean-check.txt](Lean-check.txt) and [Multi-check.txt](Multi-check.txt) record all 219 first-file and 175 second-file theorem reports, 394 in total. The audit pairs every named theorem with its `#print axioms` output and permits only `propext`, `Classical.choice` and `Quot.sound`.
+[Lean-check.txt](Lean-check.txt), [Multi-check.txt](Multi-check.txt) and [Uniform-check.txt](Uniform-check.txt) record 219, 175 and 166 theorem reports respectively, 560 in total. The audit pairs every named theorem with its `#print axioms` output and permits only `propext`, `Classical.choice` and `Quot.sound`.
 
 The independent Python checks enumerate increasing row fillings through width five, compare all first-run counts through width 32, check 37 masks and test the transform identities through degree 32. They also verify [finite rank certificates](Rank-certificates.json) for eleven run restrictions at six degrees. Lean uses no numerical tests as premises. The explicit two-sided inverse in Python is an additional finite check. The first-run Lean argument uses injectivity and operator identities instead.
 

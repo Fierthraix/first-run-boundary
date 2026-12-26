@@ -1,0 +1,43 @@
+Exact checks for a common allowed set S in all rows and runs.
+Raw histograms match independent row fillings through width 5.
+Two- and three-row hook counts agree through width 12
+ n   masks   distinct parity prefixes   toggles   max difference
+ 1       2                          2         1                1
+ 2       4                          4         2                3
+ 3       8                          8         4                9
+ 4      16                         16         8               27
+ 5      32                         32        16               83
+ 6      64                         64        32              263
+ 7     128                        128        64              857
+ 8     256                        256       128             2859
+ 9     512                        512       256             9723
+10    1024                       1024       512            33591
+11    2048                       2048      1024           117571
+12    4096                       4096      2048           416023
+All 4095 differences were positive, odd, and equal to
+2*A2(S union {n}, n) - 1 for S a subset of {1,...,n-1}.
+Positive-index Thue-Morse target 110100110010
+Allowed lengths [1, 2, 3, 6, 8, 9, 10, 12]
+Three-row counts [1, 5, 42, 435, 5276, 71598, 1054469, 16534513, 272438004, 4672736282, 82845937757, 1510294939790]
+Recovered parity 110100110010
+Finite checks only. Width zero is excluded from the signature.
+ n  tableaux assignments   prefixes with 2, 3, 4, 5 distinct totals
+ 1         1           8 1 0 0 0
+ 2         5          64 5 2 1 0
+ 3        42         512 40 16 6 2
+ 4       462        4096 174 164 82 92
+ 5      6006       32768 2070 1236 210 580
+First five-total example (width, prefix, A0, L, R, counts in choice order)
+(3, 31, 13, 1, 4, [13, 14, 13, 14, 17, 18, 17, 19])
+Finite checks only.
+Finite training tests through width 12
+Multiples of 1, widths 1..5, order 1, degree 2
+  seed 11111 generated 111111111111
+  remaining tests [[2, 3, 1, -6, 27, -27]]
+Multiples of 2, widths 2..10, order 2, degree 2
+  seed 0101010101 generated 010101010101
+  remaining tests [[8, 6, 1, 0, 0, 0, -24, 54, -27]]
+Using widths 2..9 for evens leaves 0 options at width 10.
+First delayed failure, widths 1..5, order 1, degree 2
+  seed 00010 generated 0001000 then 0 options at width 8
+A failure eliminates this seed only. Finite survival cannot prove validity.

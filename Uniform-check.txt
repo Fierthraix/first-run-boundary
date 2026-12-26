@@ -1,0 +1,273 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Stock Lean release. Imports MultiBoundary and FirstBoundary, using bundled Init only.
+bbeb01f52a4422d7843e4e143876d97a4f6d8442a0e752e7430df88e30fdde42  FirstBoundary.lean
+20599cee94147708db291d3aa7a626f91e6ac93cd7d15e3e939c2ae98582b569  MultiBoundary.lean
+1a5e2bb9492eda84b99505d9056f77519ea0cd9c57bd338e495c1cdb7ca5614c  UniformRuns.lean
+First.Uniform.odd_difference {u v : Nat → Bool} {n : Nat} (hn : 0 < n) (h : ∀ (i : Nat), 0 < i → i < n → u i = v i)
+  (hu : u n = false) (hv : v n = true) : (First.Uniform.counts v n - First.Uniform.counts u n) % 2 = 1
+First.Uniform.parity_bijection (target : First.Uniform.Bits) :
+  ∃ u,
+    (u 0 = false ∧ ∀ (n : Nat), 0 < n → First.Uniform.odd u n = target n) ∧
+      ∀ (v : First.Uniform.Bits), v 0 = false → (∀ (n : Nat), 0 < n → First.Uniform.odd v n = target n) → v = u
+First.Uniform.parity_prefix (u v : First.Uniform.Bits) (N : Nat) :
+  (∀ (i : Nat), 0 < i → i ≤ N → First.Uniform.odd u i = First.Uniform.odd v i) ↔ ∀ (i : Nat), 0 < i → i ≤ N → u i = v i
+First.Uniform.success_cardinality :
+  (∃ f, Function.Injective f ∧ ∀ (j : Nat), f j 0 = false ∧ First.PRec (First.Uniform.counts (f j))) ∧
+    ∃ g, ∀ (u : First.Uniform.Bits), u 0 = false → First.PRec (First.Uniform.counts u) → ∃ j, g j = u
+First.Uniform.forcing_boundary (free : First.Uniform.Bits) :
+  (∃ advice, First.Uniform.Locks free advice) ↔ First.Uniform.Infinite free
+First.Uniform.square_lock : First.Uniform.Locks First.squares (First.Uniform.prescription First.squares)
+First.Uniform.separates_late (base free data : First.Uniform.Bits) (hf : First.Uniform.Infinite free) (f : First.Seq)
+  (hp : First.PRec f) (B : Nat) :
+  ∃ n, B < n ∧ free n = true ∧ First.Uniform.odd (First.Uniform.mask base free data) n ≠ First.Uniform.residue f n
+First.Uniform.masks_injective (base free : First.Uniform.Bits) (hf : First.Uniform.Infinite free) :
+  Function.Injective (First.Uniform.mask base free)
+First.Uniform.event_iff (base free e : First.Uniform.Bits) (hb : First.PRec (First.Uniform.counts base))
+  (hf : First.Uniform.Infinite free) :
+  First.PRec (First.Uniform.counts (First.Uniform.switched base free e)) ↔ ∀ (i : Nat), e i = false
+First.Uniform.finite_observations (base free : First.Uniform.Bits) (hf : First.Uniform.Infinite free) (B : Nat) :
+  ∃ u,
+    First.Uniform.Extends base free u ∧
+      (∀ (i : Nat), i ≤ B → u i = base i) ∧
+        (∀ (n : Nat), n ≤ B → First.Uniform.counts u n = First.Uniform.counts base n) ∧
+          ¬First.PRec (First.Uniform.counts u)
+First.Uniform.Capacity.grid_iff (u : First.Seq) :
+  First.PRec u ↔ ∃ B r d, First.Uniform.Capacity.Fits (First.Uniform.Capacity.grid r d) B u
+First.Uniform.Capacity.finite_seed_iff (u : First.Seq) :
+  First.PRec u ↔
+    ∃ B r d k,
+      First.Uniform.Capacity.Predicts (First.Uniform.Capacity.train (First.Uniform.Capacity.grid r d) u B k) u (B + k)
+First.Uniform.Capacity.coefficient_free_bound (B r d : Nat) (root : First.Uniform.Bits) :
+  ∃ xs,
+    2 * xs.length ≤ 2 ^ ((r + 1) * (d + 1)) ∧
+      ∀ (u : Nat → Bool),
+        First.Uniform.Capacity.Fits (First.Uniform.Capacity.grid r d) B (First.Uniform.counts u) →
+          First.Uniform.Capacity.Same u root B → u ∈ xs
+First.Uniform.Capacity.forces_iff (u : First.Uniform.Bits) :
+  First.PRec (First.Uniform.counts u) ↔
+    ∃ B r d k,
+      First.Uniform.Capacity.Forces
+        (First.Uniform.Capacity.train (First.Uniform.Capacity.grid r d) (First.Uniform.counts u) B k) u (B + k)
+First.Uniform.Capacity.generator_classification (u : First.Uniform.Bits) :
+  First.PRec (First.Uniform.counts u) ↔ ∃ s, (∀ (n : Nat), s.validAt n = true) ∧ s.generate = u
+First.Uniform.Capacity.unique_total {r d n : Nat} {s : List First.Uniform.Capacity.Test}
+  (hs : ∀ (x : First.Uniform.Capacity.Test), x ∈ s → First.Uniform.Capacity.Built (First.Uniform.Capacity.grid r d) x)
+  (hn : 0 < n) (f : First.Seq) {z : Int} (h : First.Uniform.Capacity.licensed s f n z = true) (a : Int) :
+  First.Uniform.Capacity.accepts s f n a = true ↔ z = a
+First.Uniform.Capacity.profile_boundary (R : First.Gap.LabelRule) :
+  First.PRec (First.Gap.byLabels R) ↔
+    ∃ B r d k,
+      ∀ (n : Nat),
+        B + k < n →
+          First.Uniform.Capacity.licensed
+              (First.Uniform.Capacity.train (First.Uniform.Capacity.grid r d) (First.Gap.byLabels R) B k)
+              (First.Uniform.Capacity.past (First.Gap.byLabels R) n) n (First.Gap.byLabels R n) =
+            true
+First.Uniform.Capacity.length_boundary (R : First.Rule) :
+  First.PRec (First.byRuns R) ↔
+    ∃ B r d k,
+      ∀ (n : Nat),
+        B + k < n →
+          First.Uniform.Capacity.licensed
+              (First.Uniform.Capacity.train (First.Uniform.Capacity.grid r d) (First.byRuns R) B k)
+              (First.Uniform.Capacity.past (First.byRuns R) n) n (First.byRuns R n) =
+            true
+First.RowSteps.lower (u v : First.RowSteps.Rule3) (n : Nat)
+  (h : ∀ (r : First.Row) (i : Nat), 0 < i → i < n → u r i = v r i) :
+  First.RowSteps.A0 u n = First.RowSteps.A0 v n ∧
+    First.RowSteps.L u n = First.RowSteps.L v n ∧ First.RowSteps.R u n = First.RowSteps.R v n
+First.RowSteps.formula (u : First.RowSteps.Rule3) (n : Nat) (hn : 0 < n) :
+  First.Gap.byLabels (First.Gap.eachRow u) n =
+    First.RowSteps.A0 u n + First.RowSteps.bit (u First.Row.top n) * First.RowSteps.L u n +
+        First.RowSteps.bit (u First.Row.bottom n) * First.RowSteps.R u n +
+      First.RowSteps.bit (u First.Row.top n) * First.RowSteps.bit (u First.Row.middle n) *
+        First.RowSteps.bit (u First.Row.bottom n)
+First.RowSteps.five (u : First.RowSteps.Rule3) (n : Nat) (c : First.RowSteps.Choice) :
+  First.RowSteps.offer u n c - First.RowSteps.A0 u n ∈
+    [0, First.RowSteps.L u n, First.RowSteps.R u n, First.RowSteps.L u n + First.RowSteps.R u n,
+      First.RowSteps.L u n + First.RowSteps.R u n + 1]
+First.RowSteps.sharp :
+  List.map (First.RowSteps.offer First.RowSteps.exampleRows 3)
+      [First.RowSteps.triple false false false, First.RowSteps.triple true false false,
+        First.RowSteps.triple false false true, First.RowSteps.triple true false true,
+        First.RowSteps.triple true true true] =
+    [13, 14, 17, 18, 19]
+First.RowSteps.branch_prefix (B r d k : Nat) (u v : First.RowSteps.Rule3) (n : Nat)
+  (h : ∀ (r : First.Row) (i : Nat), 0 < i → i < n → u r i = v r i) (c : First.RowSteps.Choice) :
+  First.RowSteps.branch B r d k u n c = First.RowSteps.branch B r d k v n c
+First.RowSteps.same_branches (B r d k : Nat) (u : First.RowSteps.Rule3) (n : Nat) (hn : B + k < n)
+  (a : First.RowSteps.Choice) (ha : First.RowSteps.branch B r d k u n a = true) (b : First.RowSteps.Choice) :
+  First.RowSteps.branch B r d k u n b = true ↔ First.RowSteps.offer u n a = First.RowSteps.offer u n b
+First.RowSteps.exclusion (B r d k : Nat) (u : First.RowSteps.Rule3) (n : Nat) (hn : B + k < n) :
+  ¬((First.RowSteps.branch B r d k u n fun x => false) = true ∧
+      (First.RowSteps.branch B r d k u n fun x => true) = true)
+First.RowSteps.row_classification (u : First.RowSteps.Rule3) :
+  First.PRec (First.Gap.byLabels (First.Gap.eachRow u)) ↔
+    ∃ B r d k, ∀ (n : Nat), B + k < n → First.RowSteps.branch B r d k u n (First.RowSteps.column u n) = true
+'First.Uniform.flip_flip' does not depend on any axioms
+'First.Uniform.dual_append' depends on axioms: [propext]
+'First.Uniform.dual_rep' depends on axioms: [propext]
+'First.Uniform.dual_involutive' depends on axioms: [propext]
+'First.Uniform.Bounds.suffix' depends on axioms: [propext, Quot.sound]
+'First.Uniform.Bounds.rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.run_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.canonical_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.canonical_lengths' depends on axioms: [propext, Quot.sound]
+'First.Uniform.filter_inclusion' depends on axioms: [propext]
+'First.Uniform.filter_strict' depends on axioms: [propext]
+'First.Uniform.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.Long.rest_block' depends on axioms: [propext]
+'First.Uniform.run_block' depends on axioms: [propext]
+'First.Uniform.Long.solid' depends on axioms: [propext, Quot.sound]
+'First.Uniform.Long.three' depends on axioms: [propext]
+'First.Uniform.Long.middle_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.Long.top_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.unique_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.dual_cons' depends on axioms: [propext]
+'First.Uniform.dual_count' depends on axioms: [propext]
+'First.Uniform.dual_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.ReverseRuns.single' depends on axioms: [propext, Quot.sound]
+'First.Uniform.ReverseRuns.separated' depends on axioms: [propext, Quot.sound]
+'First.Uniform.ReverseRuns.end_remaining' depends on axioms: [propext, Quot.sound]
+'First.Uniform.ReverseRuns.end_lengths' depends on axioms: [propext, Quot.sound]
+'First.Uniform.ReverseRuns.reverse_remaining' depends on axioms: [propext, Quot.sound]
+'First.Uniform.dual_lengths' depends on axioms: [propext, Quot.sound]
+'First.Uniform.dual_canonical' depends on axioms: [propext]
+'First.Uniform.dual_inj' depends on axioms: [propext]
+'First.Uniform.pairs_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.one_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.filter_diff' depends on axioms: [propext, Quot.sound]
+'First.Uniform.parity_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.odd_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.parity_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.local_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.prefix_iff' depends on axioms: [propext, Quot.sound]
+'First.Uniform.Tri.stable' depends on axioms: [propext, Quot.sound]
+'First.Uniform.Tri.hit' depends on axioms: [propext]
+'First.Uniform.steer_zero' does not depend on any axioms
+'First.Uniform.steer_succ' depends on axioms: [propext]
+'First.Uniform.steer_off' depends on axioms: [propext]
+'First.Uniform.steer_on' depends on axioms: [propext, Quot.sound]
+'First.Uniform.decode_zero' does not depend on any axioms
+'First.Uniform.decode_right' depends on axioms: [propext, Quot.sound]
+'First.Uniform.decode_left' depends on axioms: [propext, Quot.sound]
+'First.Uniform.Bits.positive' depends on axioms: [propext, Quot.sound]
+'First.Uniform.Bits.read_mark' depends on axioms: [propext, Quot.sound]
+'First.Uniform.Bits.decode_encode' depends on axioms: [propext, Quot.sound]
+'First.Uniform.unpair_pair' depends on axioms: [propext, Quot.sound]
+'First.Uniform.initial_full' depends on axioms: [propext, Quot.sound]
+'First.Uniform.Programs.encode_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.Programs.encode_past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.Programs.run_eq' depends on axioms: [propext, Quot.sound]
+'First.Uniform.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.parity_triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.parity_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.parity_bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.cover_masks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.countable_masks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.tally_le' depends on axioms: [propext, Quot.sound]
+'First.Uniform.tally_mono' depends on axioms: [propext, Quot.sound]
+'First.Uniform.tally_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.extends_mask' depends on axioms: [propext, Quot.sound]
+'First.Uniform.test_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.data_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.masks_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.separates_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.mark_large' depends on axioms: [propext, Quot.sound]
+'First.Uniform.mandatory_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.example_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.example_less' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.example_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.success_cardinality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.forcing_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.infinite_squares' depends on axioms: [propext, Quot.sound]
+'First.Uniform.square_lock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.Capacity.Built.vanish' depends on axioms: [propext]
+'First.Uniform.Capacity.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.Capacity.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.Capacity.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.Capacity.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.Capacity.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.Capacity.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.Capacity.needs_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.Capacity.finite_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.Capacity.grid_length' depends on axioms: [propext, Quot.sound]
+'First.Uniform.Capacity.cell' depends on axioms: [propext, Quot.sound]
+'First.Uniform.Capacity.index' depends on axioms: [propext, Quot.sound]
+'First.Uniform.Capacity.decompose' depends on axioms: [propext, Quot.sound]
+'First.Uniform.Capacity.of_fits' depends on axioms: [propext, Quot.sound]
+'First.Uniform.Capacity.FiniteTest.add' depends on axioms: [propext, Quot.sound]
+'First.Uniform.Capacity.lift_degree' depends on axioms: [propext, Quot.sound]
+'First.Uniform.Capacity.times_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.Capacity.lag' depends on axioms: [propext, Quot.sound]
+'First.Uniform.Capacity.from_past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.Capacity.grid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.Capacity.coefficient_free_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.Capacity.select_none' depends on axioms: [propext, Quot.sound]
+'First.Uniform.Capacity.select_some' depends on axioms: [propext]
+'First.Uniform.Capacity.update_cases' depends on axioms: [propext, Quot.sound]
+'First.Uniform.Capacity.before_trial' depends on axioms: [propext]
+'First.Uniform.Capacity.at_trial' depends on axioms: [propext]
+'First.Uniform.Capacity.update_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.Capacity.update_built' depends on axioms: [propext, Quot.sound]
+'First.Uniform.Capacity.trained_built' depends on axioms: [propext, Quot.sound]
+'First.Uniform.Capacity.trained_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.Capacity.train_prefix' depends on axioms: [propext, Quot.sound]
+'First.Uniform.Capacity.settle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.Capacity.accepts_iff' depends on axioms: [propext, Quot.sound]
+'First.Uniform.Capacity.learn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.Capacity.recover_from_rejection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.Capacity.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.Capacity.finite_seed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.Capacity.preceding' depends on axioms: [propext]
+'First.Uniform.Capacity.allows_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.Capacity.forces_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.Capacity.allows_before' depends on axioms: [Quot.sound]
+'First.Uniform.Capacity.generate_eq' depends on axioms: [propext, Quot.sound]
+'First.Uniform.Capacity.valid_iff' depends on axioms: [propext, Quot.sound]
+'First.Uniform.Capacity.generated' depends on axioms: [propext, Quot.sound]
+'First.Uniform.Capacity.generator_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.switched_off' depends on axioms: [propext, Quot.sound]
+'First.Uniform.event_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.finite_observations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.Capacity.licensed_before' depends on axioms: [propext, Quot.sound]
+'First.Uniform.Capacity.unique_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.Capacity.licensed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.Capacity.past_license' depends on axioms: [propext, Quot.sound]
+'First.Uniform.Capacity.profile_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.Capacity.length_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.RowSteps.lower' depends on axioms: [propext, Quot.sound]
+'First.RowSteps.block' depends on axioms: [propext, Quot.sound]
+'First.RowSteps.top_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.RowSteps.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.RowSteps.mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.RowSteps.canonical_has' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.RowSteps.canonical_prior' depends on axioms: [propext, Quot.sound]
+'First.RowSteps.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.RowSteps.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.RowSteps.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.RowSteps.filter_cons' depends on axioms: [propext, Quot.sound]
+'First.RowSteps.tally' depends on axioms: [propext, Quot.sound]
+'First.RowSteps.once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.RowSteps.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.RowSteps.current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.RowSteps.five' depends on axioms: [propext, Quot.sound]
+'First.RowSteps.earlier_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.RowSteps.branch_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.RowSteps.branch_eval' depends on axioms: [propext, Quot.sound]
+'First.RowSteps.same_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.RowSteps.row_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.RowSteps.extremes' depends on axioms: [propext, Quot.sound]
+'First.RowSteps.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.RowSteps.sharp_data' depends on axioms: [propext, Quot.sound]
+'First.RowSteps.sharp' depends on axioms: [propext, Quot.sound]
+Verified all 166 axiom reports.
