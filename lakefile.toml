@@ -1,0 +1,6 @@
+name = "FirstBoundary"
+version = "1.0.0"
+defaultTargets = ["FirstBoundary"]
+
+[[lean_lib]]
+name = "FirstBoundary"

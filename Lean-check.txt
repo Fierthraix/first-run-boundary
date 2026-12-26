@@ -1,0 +1,257 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Stock Lean release, implicit Init only. No mathlib or external packages.
+bbeb01f52a4422d7843e4e143876d97a4f6d8442a0e752e7430df88e30fdde42  FirstBoundary.lean
+First.mem_tableaux (n : Nat) (w : First.Word) :
+  w ∈ First.tableaux n ↔
+    List.count First.Row.bottom w = n ∧
+      List.count First.Row.middle w = n ∧ List.count First.Row.top w = n ∧ First.Ballot w
+First.tableaux_unique (n : Nat) : (First.tableaux n).Nodup
+First.hook_first (n r : Nat) (hr : 1 ≤ r) (h : r ≤ n) :
+  First.count n r * (First.fac (n + 2) * First.fac n) =
+    2 * r * (r + 2) * First.fac (2 * n - 1) * First.choose (3 * n - r - 1) (n - r)
+First.normalize_iff (u : Nat → Bool) :
+  (First.PRec fun n => ↑(First.selected u n)) ↔ First.PRec (First.T (First.weighted u))
+First.Pull.inverse_prec {f : First.Seq} (h : First.PRec (First.T f)) : First.PRec f
+First.Pull.direct_prec (u : Nat → Bool) (h : First.Periodic u) : First.PRec (First.T (First.weighted u))
+First.squares_iff (n : Nat) : First.squares n = true ↔ ∃ m, n = m * m
+First.first_run_boundary (u : Nat → Bool) : (First.PRec fun n => ↑(First.selected u n)) ↔ First.Periodic u
+First.square_first : ¬First.PRec fun n => ↑(First.selected First.squares n)
+First.odd_first : First.PRec fun n => ↑(First.selected (fun r => r % 2 == 1) n)
+First.even_first : First.PRec fun n => ↑(First.selected (fun r => r % 2 == 0) n)
+First.Search.reduce_first (f : First.Seq) :
+  First.PRec f ↔ First.PRec fun n => ↑(First.selected (First.Search.probe f) n)
+First.all_to_first (R : First.Rule) :
+  First.PRec (First.byRuns R) ↔ First.PRec (First.byRuns (First.onlyFirst (First.firstTest R)))
+First.firstTest_square (R : First.Rule) (n : Nat) (h : First.firstTest R n = true) : ∃ m, n = m * m
+First.firstTest_finite (R : First.Rule) :
+  First.PRec (First.byRuns R) ↔ ∃ N, ∀ (n : Nat), N ≤ n → First.firstTest R n = false
+First.upper (R : First.Rule) :
+  First.PRec (First.byRuns R) ↔ ∃ b, ∀ (n : Nat), First.Search.passes (First.Search.trials (First.byRuns R) b) n = true
+First.lower (a : Nat → Nat → Bool) :
+  First.PRec (First.byRuns (First.onlyFirst (First.Search.encode a))) ↔ ∃ b, ∀ (i : Nat), a b i = true
+First.opposite_extensions (u : Nat → Bool) (N : Nat) :
+  ∃ v w,
+    (∀ (n : Nat),
+        n ≤ N →
+          v n = u n ∧ w n = u n ∧ First.selected v n = First.selected u n ∧ First.selected w n = First.selected u n) ∧
+      (First.PRec fun n => ↑(First.selected v n)) ∧ ¬First.PRec fun n => ↑(First.selected w n)
+'First.fac_pos' does not depend on any axioms
+'First.choose_zero' does not depend on any axioms
+'First.choose_above' depends on axioms: [propext, Quot.sound]
+'First.choose_self' depends on axioms: [propext, Quot.sound]
+'First.choose_fac' depends on axioms: [propext, Quot.sound]
+'First.branch_length' depends on axioms: [propext]
+'First.size_step' depends on axioms: [propext, Quot.sound]
+'First.vand_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.den_x' depends on axioms: [propext, Quot.sound]
+'First.den_y' depends on axioms: [propext, Quot.sound]
+'First.den_z' depends on axioms: [propext, Quot.sound]
+'First.hook_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.topOnly_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.filter_true' depends on axioms: [propext, Quot.sound]
+'First.filter_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.topOnly_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.topOnly_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.hook_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.row_total' depends on axioms: [propext, Quot.sound]
+'First.safe_init' does not depend on any axioms
+'First.safe_step' does not depend on any axioms
+'First.valid_bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.valid_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.valid_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.branch_cons' depends on axioms: [propext, Quot.sound]
+'First.branch_nil' depends on axioms: [propext, Quot.sound]
+'First.mem_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.mem_tableaux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.cons_unique' depends on axioms: [propext, Quot.sound]
+'First.branch_unique' depends on axioms: [propext, Quot.sound]
+'First.apart' depends on axioms: [propext, Quot.sound]
+'First.words_unique' depends on axioms: [propext, Quot.sound]
+'First.tableaux_unique' depends on axioms: [propext, Quot.sound]
+'First.first_le' depends on axioms: [propext]
+'First.first_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.X_zero' does not depend on any axioms
+'First.X_succ' depends on axioms: [propext]
+'First.lin_inv3' depends on axioms: [propext, Quot.sound]
+'_private.FirstBoundary.0.First.isum_append' depends on axioms: [propext]
+'First.isum_succ' depends on axioms: [propext]
+'First.isum_cons' depends on axioms: [propext, Quot.sound]
+'First.isum_congr' depends on axioms: [propext, Quot.sound]
+'First.isum_scale' depends on axioms: [propext]
+'First.isum_add' depends on axioms: [propext, Quot.sound]
+'First.isum_sub' depends on axioms: [propext, Quot.sound]
+'First.W_zero' depends on axioms: [propext]
+'First.W_step' depends on axioms: [propext, Quot.sound]
+'_private.FirstBoundary.0.First.choose_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.W_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.T_formula' depends on axioms: [propext, Quot.sound]
+'First.T_add' depends on axioms: [propext, Quot.sound]
+'First.T_scale' depends on axioms: [propext, Quot.sound]
+'First.T_zero' depends on axioms: [propext, Quot.sound]
+'First.T_diag' depends on axioms: [propext]
+'First.T_inj' depends on axioms: [propext, Quot.sound]
+'First.Trow_X' depends on axioms: [propext, Quot.sound]
+'_private.FirstBoundary.0.First.isum_lin' depends on axioms: [propext, Quot.sound]
+'First.Trow_D' depends on axioms: [propext, Quot.sound]
+'First.T_L' depends on axioms: [propext, Quot.sound]
+'_private.FirstBoundary.0.First.weighted_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.T_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.T_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Normalize.delay' depends on axioms: [propext, Quot.sound]
+'First.Normalize.shifted' depends on axioms: [propext, Quot.sound]
+'First.Normalize.past_mul' depends on axioms: [propext, Quot.sound]
+'First.Normalize.past_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Normalize.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Normalize.isum_ind' depends on axioms: [propext, Quot.sound]
+'First.Normalize.bucket_cons' depends on axioms: [propext, Quot.sound]
+'First.Normalize.yes_cons' depends on axioms: [propext, Quot.sound]
+'First.Normalize.count_by_length' depends on axioms: [propext, Quot.sound]
+'First.Normalize.selected_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Normalize.count_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Normalize.hratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Normalize.kratio' depends on axioms: [propext, Quot.sound]
+'First.Normalize.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Normalize.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.normalize_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Binary.poly_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Binary.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Poly.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FirstBoundary.0.First.Binary.digits_lt' depends on axioms: [propext]
+'_private.FirstBoundary.0.First.Binary.digits_inj' depends on axioms: [propext, Quot.sound]
+'_private.FirstBoundary.0.First.Binary.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Binary.periodic_of_determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Binary.tail_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Binary.signal_inj' depends on axioms: [propext]
+'First.Binary.tail_recurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Binary.frozen_poly' does not depend on any axioms
+'First.Binary.past_poly' depends on axioms: [propext, Quot.sound]
+'First.Binary.freeze_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Binary.different' depends on axioms: [propext, Quot.sound]
+'First.periodic_of_prec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.periodic_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Elim.rightmost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Elim.increasing' depends on axioms: [propext, Quot.sound]
+'First.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Rank.powers' does not depend on any axioms
+'First.Rank.shift_poly' depends on axioms: [propext]
+'First.Rank.scale' depends on axioms: [propext, Quot.sound]
+'First.Rank.shift_past' depends on axioms: [propext, Quot.sound]
+'First.Rank.lead_poly' does not depend on any axioms
+'First.Rank.lead_often' depends on axioms: [propext, Quot.sound]
+'First.Rank.grade_basic' depends on axioms: [propext]
+'First.Rank.lower_shift' depends on axioms: [propext, Quot.sound]
+'First.Rank.grade_later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Rank.grade_higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Rank.ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.grid_dependence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.X_eq' does not depend on any axioms
+'First.Pull.lin_eq' depends on axioms: [propext, Quot.sound]
+'First.Pull.lag_zero' depends on axioms: [propext, Quot.sound]
+'First.Pull.lag_lag' depends on axioms: [propext, Quot.sound]
+'First.Pull.lag_mix' depends on axioms: [propext, Quot.sound]
+'First.Pull.lag_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.lag_lin' depends on axioms: [propext, Quot.sound]
+'First.Pull.lag_step' depends on axioms: [propext, Quot.sound]
+'First.Pull.D_lag' depends on axioms: [propext, Quot.sound]
+'First.Pull.D_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.D_lin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.D_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.D_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.E_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.D_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.powD_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.powD_lag' depends on axioms: [propext, Quot.sound]
+'First.Pull.powD_lin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.powD_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.powD_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.powD_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.T_mix' depends on axioms: [propext, Quot.sound]
+'First.Pull.poly_back' depends on axioms: [propext]
+'First.Pull.past_scale' depends on axioms: [propext, Quot.sound]
+'First.Pull.past_lag' depends on axioms: [propext, Quot.sound]
+'First.Pull.lead_self' depends on axioms: [propext]
+'First.Pull.Lead.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.Lead.lag' depends on axioms: [propext, Quot.sound]
+'First.Pull.Lead.euler' depends on axioms: [propext, Quot.sound]
+'First.Pull.Lead.lin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.Lead.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.Lead.D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.Lead.C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.Lead.good' does not depend on any axioms
+'First.Pull.Good.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.Good.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.Good.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.Good.L' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.pull_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.pull_lag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.pull_past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.powD_zero' depends on axioms: [propext, Quot.sound]
+'First.Pull.good_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.inverse_prec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.Short.more' does not depend on any axioms
+'First.Pull.Short.lag' depends on axioms: [propext, Quot.sound]
+'First.Pull.Short.mix' depends on axioms: [propext]
+'First.Pull.Short.euler' depends on axioms: [propext]
+'First.Pull.Short.lin' depends on axioms: [propext, Quot.sound]
+'First.Pull.Short.step' depends on axioms: [propext, Quot.sound]
+'First.Pull.Short.D' depends on axioms: [propext, Quot.sound]
+'First.Pull.Short.C' depends on axioms: [propext, Quot.sound]
+'First.Pull.Short.cleared' depends on axioms: [propext, Quot.sound]
+'First.Pull.Short.L' depends on axioms: [propext, Quot.sound]
+'First.Pull.step_lin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.T_der' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.T_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.short_der' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.short_der_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.short_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.lag_cancel' depends on axioms: [propext, Quot.sound]
+'First.Pull.powD_cancel' depends on axioms: [propext, Quot.sound]
+'First.Pull.rel_zero' depends on axioms: [propext, Quot.sound]
+'First.Pull.rel_comb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.room' depends on axioms: [propext, Quot.sound]
+'First.Pull.rational_prec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Pull.direct_prec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.periodic_odd' depends on axioms: [propext]
+'First.periodic_even' depends on axioms: [propext]
+'First.squares_iff' depends on axioms: [propext, Quot.sound]
+'First.not_periodic_squares' depends on axioms: [propext, Quot.sound]
+'First.first_run_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.even_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.odd_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.square_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Search.passes_iff' depends on axioms: [propext, Quot.sound]
+'First.Search.failed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Search.bounded' depends on axioms: [propext, Quot.sound]
+'First.Search.level_mono' depends on axioms: [propext, Quot.sound]
+'First.Search.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Search.moves_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Search.sparse_spec' depends on axioms: [propext, Quot.sound]
+'First.Search.sparse_iff' depends on axioms: [propext, Quot.sound]
+'First.Search.mem_pairs' depends on axioms: [propext, Quot.sound]
+'First.Search.constants_sound' depends on axioms: [propext, Quot.sound]
+'First.Search.constants_full' depends on axioms: [propext, Quot.sound]
+'First.Search.polys_sound' depends on axioms: [propext, Quot.sound]
+'First.Search.polys_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Search.pasts_sound' depends on axioms: [propext, Quot.sound]
+'First.Search.pasts_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Search.test_spec' does not depend on any axioms
+'First.Search.trials_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Search.probe_square' depends on axioms: [propext, Quot.sound]
+'First.Search.probe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Search.reduce_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Search.encode_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Search.prec_iff_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.head_remaining' depends on axioms: [propext, Quot.sound]
+'First.head_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.onlyFirst_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.all_to_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.firstTest_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.firstTest_square' depends on axioms: [propext, Quot.sound]
+'First.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.extend_iff' depends on axioms: [propext, Quot.sound]
+'First.agree_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.opposite_extensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified all 219 axiom reports.
