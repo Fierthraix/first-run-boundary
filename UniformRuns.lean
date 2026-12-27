@@ -76,10 +76,10 @@ theorem rest {n : Nat} {a : Row} {k : Nat} {w : Word}
     rw [remaining] at hi
     by_cases he : a=b
     · subst b
-      rw [if_pos rfl] at hi
+      rw [ite_eq_left rfl] at hi
       simp at ha
       exact ih (Nat.succ_pos _) (by omega) (suffix hw) hi
-    · rw [if_neg he,List.mem_cons] at hi
+    · rw [ite_eq_right he,List.mem_cons] at hi
       rcases hi with h|h
       · omega
       · have hb := hw b
@@ -139,7 +139,7 @@ theorem filter_inclusion {p q : Word → Bool} {l : List Word}
     | true =>
       have hq := h w (by simp) hp
       rw [List.filter_cons_of_pos hp,List.filter_cons_of_pos hq]
-      exact .cons₂ w s
+      exact .cons_cons w s
     | false =>
       rw [List.filter_cons_of_neg (by simp [hp] : ¬ p w = true)]
       cases hq : q w with
@@ -225,11 +225,11 @@ theorem rest_block {n : Nat} {r : Row} {k : Nat} {w : Word}
     rw [remaining] at h
     by_cases e : r=s
     · subst s
-      rw [if_pos rfl] at h
+      rw [ite_eq_left rfl] at h
       have he := ih h
       rw [← Gap.Inflate.reps r k 1,List.append_assoc] at he
       exact he
-    · rw [if_neg e,List.mem_cons] at h
+    · rw [ite_eq_right e,List.mem_cons] at h
       rcases h with h|h
       · subst k
         exact ⟨[],s::w,r,rfl⟩
@@ -380,12 +380,12 @@ theorem end_remaining (a b : Row) (h : b ≠ a) (k : Nat) (hk : 0 < k)
     by_cases e : r = b
     · subst r
       simp [separated a b h k hk]
-    · simp only [if_neg e,separated a b h k hk,List.cons_append,List.nil_append]
+    · simp only [ite_eq_right e,separated a b h k hk,List.cons_append,List.nil_append]
   | cons c w ih =>
     simp only [List.cons_append,remaining]
     by_cases e : r = c
-    · simp only [if_pos e,ih]
-    · simp only [if_neg e,ih,List.cons_append]
+    · simp only [ite_eq_left e,ih]
+    · simp only [ite_eq_right e,ih,List.cons_append]
 
 theorem end_lengths (a b : Row) (h : b ≠ a) (k : Nat) (hk : 0 < k)
     (w : Word) :
@@ -407,13 +407,13 @@ theorem reverse_remaining (w : Word) (a : Row) (k : Nat) (hk : 0 < k) :
     rw [dual_cons,List.append_assoc,List.singleton_append,remaining]
     by_cases e : a = b
     · subst b
-      rw [if_pos rfl,← List.replicate_succ]
+      rw [ite_eq_left rfl,← List.replicate_succ]
       exact ih a (k+1) (by omega)
     · have hne : flip b ≠ flip a := by
         intro h
         apply e
         rw [← flip_flip a,← h,flip_flip]
-      rw [if_neg e,end_lengths (flip a) (flip b) hne k hk,List.reverse_cons]
+      rw [ite_eq_right e,end_lengths (flip a) (flip b) hne k hk,List.reverse_cons]
       have h1 := ih b 1 (by omega)
       rw [show List.replicate 1 (flip b) = [flip b] by rfl] at h1
       rw [h1]
@@ -634,7 +634,7 @@ theorem stable (F : Bits → Bits) (free base target : Bits) (i n : Nat) (h : i 
   | succ n ih =>
     by_cases e : i = n+1
     · rw [e]
-    · simp only [stage,if_neg e]
+    · simp only [stage,ite_eq_right e]
       exact ih (by omega)
 
 theorem hit (F : Bits → Bits) (h : Tri F) (free base target u v : Bits)
@@ -645,9 +645,9 @@ theorem hit (F : Bits → Bits) (h : Tri F) (free base target u v : Bits)
   have e := h u v n hn he
   simp only [pick,hf,↓reduceIte] at hp
   by_cases h0 : F u n = target n
-  · rw [if_pos h0] at hp
+  · rw [ite_eq_left h0] at hp
     exact (e.mpr hp.symm).symm.trans h0
-  · rw [if_neg h0] at hp
+  · rw [ite_eq_right h0] at hp
     have h1 : F u n ≠ F v n := by
       intro eq
       have a := e.mp eq
@@ -735,10 +735,10 @@ decreasing_by omega
 theorem read_mark (k q : Nat) : readMark (mark k q) = (k,q) := by
   induction k with
   | zero =>
-    rw [mark,readMark,dif_neg (by omega),if_pos (by omega),show (2*q+1)/2=q by omega]
+    rw [mark,readMark,dite_eq_right (by omega),ite_eq_left (by omega),show (2*q+1)/2=q by omega]
   | succ k ih =>
     have h := positive k q
-    rw [mark,readMark,dif_neg (by omega),if_neg (by omega),
+    rw [mark,readMark,dite_eq_right (by omega),ite_eq_right (by omega),
       show 2*mark k q/2=mark k q by omega,ih]
 
 def encode : Int → Nat
@@ -750,8 +750,8 @@ def decode (n : Nat) : Int :=
 
 theorem decode_encode (x : Int) : decode (encode x) = x := by
   cases x with
-  | ofNat m => rw [encode,decode,if_pos (by omega),show 2*m/2=m by omega]
-  | negSucc m => rw [encode,decode,if_neg (by omega),show (2*m+1)/2=m by omega]
+  | ofNat m => rw [encode,decode,ite_eq_left (by omega),show 2*m/2=m by omega]
+  | negSucc m => rw [encode,decode,ite_eq_right (by omega),show (2*m+1)/2=m by omega]
 
 end Bits
 
@@ -930,15 +930,15 @@ theorem run_eq {p f g v : Seq} {q : Seq → Seq} {B : Nat}
       dsimp only
       by_cases he : i = k
       · subst i
-        rw [if_pos rfl]
+        rw [ite_eq_left rfl]
         by_cases hk : k < B
-        · rw [if_pos hk, hv k hk]
+        · rw [ite_eq_left hk, hv k hk]
         · have hb : B ≤ k := by omega
           have neg : -g k = p k * f k := by
             have := law k hb
             omega
-          rw [if_neg hk, hq _ k (by omega) ih, neg, Int.mul_ediv_cancel_left _ (hp k hb)]
-      · rw [if_neg he]
+          rw [ite_eq_right hk, hq _ k (by omega) ih, neg, Int.mul_ediv_cancel_left _ (hp k hb)]
+      · rw [ite_eq_right he]
         exact ih i (by omega)
   funext n
   exact step (n+1) n (Nat.lt_succ_self n)
@@ -1053,7 +1053,7 @@ theorem tally_large {free : Bits} (hf : Infinite free) (i : Nat) :
     | zero => omega
     | succ n =>
       have := tally_mono free (show m ≤ n by omega)
-      exact ⟨n+1,by rw [tally,if_pos he];omega⟩
+      exact ⟨n+1,by rw [tally,ite_eq_left he];omega⟩
 
 theorem reach (free : Bits) (i N : Nat) (h : i < tally free N) :
     ∃ n, 0 < n ∧ free n = true ∧ tally free (n-1) = i := by
@@ -1092,13 +1092,13 @@ theorem test_at (base free data : Bits) (n j : Nat) (hn : 0 < n) (h : free n = t
     (hr : tally free (n-1) = 2*j) :
     odd (mask base free data) n = !(residue (candidate j) n) := by
   rw [mask,steer_on odd parity_triangular _ _ _ _ hn h]
-  simp only [schedule,hr,show 2*j % 2 = 0 by omega,if_true,show 2*j/2 = j by omega]
+  simp only [schedule,hr,show 2*j % 2 = 0 by omega,ite_true,show 2*j/2 = j by omega]
 
 theorem data_at (base free data : Bits) (n j : Nat) (hn : 0 < n) (h : free n = true)
     (hr : tally free (n-1) = 2*j+1) :
     odd (mask base free data) n = data j := by
   rw [mask,steer_on odd parity_triangular _ _ _ _ hn h]
-  simp only [schedule,hr,if_neg (show ¬ (2*j+1)%2 = 0 by omega),show (2*j+1)/2 = j by omega]
+  simp only [schedule,hr,ite_eq_right (show ¬ (2*j+1)%2 = 0 by omega),show (2*j+1)/2 = j by omega]
 
 theorem masks_injective (base free : Bits) (hf : Infinite free) :
     Function.Injective (mask base free) := by
@@ -1608,11 +1608,11 @@ theorem select_some (u : Seq) (n : Nat) (s : List Test) {x : Test} {xs : List Te
       | none => simp [select,he,hh] at h
       | some p =>
         obtain ⟨z,zs⟩ := p
-        simp only [select,if_pos he,hh,Option.some.injEq,Prod.mk.injEq] at h
+        simp only [select,ite_eq_left he,hh,Option.some.injEq,Prod.mk.injEq] at h
         obtain ⟨rfl,rfl⟩ := h
         obtain ⟨hne,a,b,ha,hb⟩ := ih hh
         exact ⟨hne,y::a,b,by simp [ha],by simp [hb]⟩
-    · simp only [select,if_neg he,Option.some.injEq,Prod.mk.injEq] at h
+    · simp only [select,ite_eq_right he,Option.some.injEq,Prod.mk.injEq] at h
       obtain ⟨rfl,rfl⟩ := h
       exact ⟨he,[],ys,rfl,rfl⟩
 
@@ -1891,7 +1891,7 @@ termination_by n
 
 theorem generate_eq (s : Seed) (n : Nat) (hn : s.cut < n) :
     s.generate n = allows s.tests s.generate n true := by
-  conv => lhs; rw [Seed.generate,if_neg (by omega)]
+  conv => lhs; rw [Seed.generate,ite_eq_right (by omega)]
   apply allows_before
   intro i hi
   simp [hi]
@@ -1905,7 +1905,7 @@ theorem valid_iff (s : Seed) :
   constructor
   · intro h n hn b
     have he := h n
-    rw [Seed.validAt,if_neg (by omega)] at he
+    rw [Seed.validAt,ite_eq_right (by omega)] at he
     rw [generate_eq s n hn]
     revert he
     cases b <;> cases allows s.tests s.generate n false <;>
@@ -1927,7 +1927,7 @@ theorem generated (s : Seed) (u : Bits) (hs : Same s.start u s.cut)
   induction n using Nat.strongRecOn with
   | ind n ih =>
     by_cases hn : n ≤ s.cut
-    · rw [Seed.generate,if_pos hn]
+    · rw [Seed.generate,ite_eq_left hn]
       exact hs n hn
     rw [generate_eq s n (by omega),allows_before s.tests _ u n ih true]
     exact Bool.eq_iff_iff.mpr (hp n (by omega) true)
@@ -1957,7 +1957,7 @@ theorem generator_classification (u : Bits) :
     refine ⟨s.skip,s.order,s.degree,s.steps,?_⟩
     have he : Same s.start s.generate s.cut := by
       intro i hi
-      rw [Seed.generate,if_pos hi]
+      rw [Seed.generate,ite_eq_left hi]
     have ht : s.tests = train (grid s.order s.degree) (counts s.generate) s.skip s.steps :=
       train_prefix _ _ _ _ _ (fun i hi => agree (fun j _ hj => he j (Nat.le_trans hj hi)))
     rw [← ht]
@@ -2008,7 +2008,7 @@ theorem finite_observations (base free : Bits) (hf : Infinite free) (B : Nat) :
   let u : Bits := fun n => if B < n ∧ free n = true then prescription free n else base n
   have h (i : Nat) (hi : i ≤ B) : u i = base i := by simp [u,Nat.not_lt.mpr hi]
   refine ⟨u,fun i hi => by simp [u,hi],h,fun n hn => agree (fun i _ hi => h i (by omega)),?_⟩
-  exact robust free hf u ⟨B,fun n hn he => if_pos ⟨hn,he⟩⟩
+  exact robust free hf u ⟨B,fun n hn he => ite_eq_left ⟨hn,he⟩⟩
 
 /-! ## All run rules, including row labels and comparisons between runs -/
 
@@ -2324,7 +2324,8 @@ theorem formula (u : Rule3) (n : Nat) (hn : 0 < n) :
     (bit (u top n) * bit (u middle n) * bit (u bottom n)) (tableaux n)
     (fun _ hw => point u hn hw)
   rw [once _ _ (tableaux_unique n) (canonical_mem n hn)] at h
-  simpa only [List.length_singleton,Int.natCast_one,Int.mul_one] using h
+  simp only [List.length_singleton,Int.natCast_one,Int.mul_one] at h
+  exact h
 
 end First.RowSteps
 

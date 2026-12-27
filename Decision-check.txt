@@ -1,0 +1,183 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Stock Lean release, bundled Init and this project. No mathlib dependency.
+f02e3d0deea404cb2456d21942df525778edf9b6741633c85f2c24612f6ed865  FirstBoundary.lean
+1bf96c2cc36e60a7df42d0274ff5f90e0dda0069da3f8e3b3b350d08419162ea  MultiBoundary.lean
+ae21f1c36c48623d469c85842f9f9d32f222e889f87dcbeeee4d13291ac4557f  UniformRuns.lean
+71867e5f549836740864d0ec54938871e3731bf28be83bf9431a3783286085f1  Decisions.lean
+First.Decision.same_trace (base free : First.Uniform.Bits) (hf : First.Uniform.Infinite free)
+  (t : First.Decision.Experiment) :
+  ∃ v,
+    First.Uniform.Extends base free v ∧
+      First.Decision.Experiment.run base t = First.Decision.Experiment.run v t ∧ ¬First.PRec (First.Uniform.counts v)
+First.Decision.no_experiment (base free : First.Uniform.Bits) (hb : First.PRec (First.Uniform.counts base))
+  (hf : First.Uniform.Infinite free) :
+  ¬∃ t,
+      ∀ (v : First.Uniform.Bits),
+        First.Uniform.Extends base free v →
+          (First.Decision.Experiment.run v t = true ↔ First.PRec (First.Uniform.counts v))
+First.Decision.prefix_criterion (base free : First.Uniform.Bits) (hb : First.PRec (First.Uniform.counts base)) :
+  (∃ B,
+      ∀ (u v : First.Uniform.Bits),
+        First.Uniform.Extends base free u →
+          First.Uniform.Extends base free v →
+            First.Decision.agrees u v B → (First.PRec (First.Uniform.counts u) ↔ First.PRec (First.Uniform.counts v))) ↔
+    ¬First.Uniform.Infinite free
+First.Decision.machine_code (p : First.Decision.Machine) : First.Decision.machine (First.Decision.code p) = p
+First.Decision.indexed_iff (base free : First.Uniform.Bits) (hb : First.PRec (First.Uniform.counts base))
+  (hf : First.Uniform.Infinite free) (e : Nat) :
+  First.PRec (First.Uniform.counts (First.Decision.indexed base free e)) ↔
+    ¬First.Decision.Accepts (First.Decision.machine e) e
+First.Decision.no_recognizer (base free : First.Uniform.Bits) (hb : First.PRec (First.Uniform.counts base))
+  (hf : First.Uniform.Infinite free) :
+  ¬∃ p, ∀ (e : Nat), First.Decision.Accepts p e ↔ First.PRec (First.Uniform.counts (First.Decision.indexed base free e))
+First.Decision.off_late (B e n : Nat) (hn : 0 < n) (h : n ≤ B + 1 ∨ ¬∃ i, n = i * i) :
+  First.Decision.family B e n = true
+First.Decision.same_prefix (B e i : Nat) (hi : i ≤ B) :
+  First.Uniform.counts (First.Decision.family B e) i = First.Uniform.counts (fun x => true) i
+First.Decision.positive_counts (B e n : Nat) : 0 < First.Uniform.counts (First.Decision.family B e) n
+First.Decision.family_iff (B e : Nat) :
+  First.PRec (First.Uniform.counts (First.Decision.family B e)) ↔ ¬First.Decision.Accepts (First.Decision.machine e) e
+First.Decision.no_positive_recognizer (B : Nat) :
+  ¬∃ p, ∀ (e : Nat), First.Decision.Accepts p e ↔ First.PRec (First.Uniform.counts (First.Decision.family B e))
+First.Decision.explicit_pair (B : Nat) :
+  First.PRec (First.Uniform.counts (First.Uniform.exampleMask 0)) ∧
+    ¬First.PRec (First.Uniform.counts (First.Decision.family B (First.Decision.code First.Decision.immediate))) ∧
+      (∀ (i : Nat),
+          i ≤ B →
+            First.Uniform.counts (First.Decision.family B (First.Decision.code First.Decision.immediate)) i =
+              First.Uniform.counts (First.Uniform.exampleMask 0) i) ∧
+        ∀ (i : Nat), 0 < First.Uniform.counts (First.Decision.family B (First.Decision.code First.Decision.immediate)) i
+First.Sizes.fixed_support {a b c n : Nat} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hn : 0 < n) :
+  First.Sizes.admits (First.Sizes.exactRule a b c) n ↔ a ∣ n ∧ b ∣ n ∧ c ∣ n ∧ b ≤ a ∧ b ≤ c ∧ a * c < b * (a + c)
+First.Sizes.support_iff {u : First.Row → Nat → Bool} {a b c : Nat} (ht : First.Sizes.Minimum u First.Row.top a)
+  (hm : First.Sizes.Minimum u First.Row.middle b) (hz : First.Sizes.Minimum u First.Row.bottom c) :
+  First.Sizes.Possible u ↔
+    (∃ A, b ≤ A ∧ u First.Row.top A = true) ∧
+      (∃ C, b ≤ C ∧ u First.Row.bottom C = true) ∧ ∃ m, 0 < m ∧ u First.Row.middle m = true ∧ a * c < m * (a + c)
+First.Sizes.admits_iff (u : First.Row → Nat → Bool) (n : Nat) :
+  First.Sizes.admits u n ↔ 0 < First.Gap.byLabels (First.Gap.eachRow u) n
+First.Sizes.feasible_iff (d : First.Sizes.Data) :
+  First.Sizes.feasible d = true ↔ First.Sizes.Possible (First.Sizes.allowed d)
+First.Sizes.finite_zero_iff (d : First.Sizes.Data) :
+  First.Sizes.feasible d = false ↔
+    ∀ (n : Nat), 0 < n → First.Gap.byLabels (First.Gap.eachRow (First.Sizes.allowed d)) n = 0
+First.Sizes.rejected_prec (d : First.Sizes.Data) (h : First.Sizes.feasible d = false) :
+  First.PRec (First.Gap.byLabels (First.Gap.eachRow (First.Sizes.allowed d)))
+First.Sizes.mixed_feasible : First.Sizes.Possible (First.Sizes.allowed First.Sizes.mixed)
+First.Sizes.mixed_needs_both (b n : Nat) (hb : b = 1 ∨ b = 3) (hn : 0 < n) :
+  ¬First.Sizes.admits (First.Sizes.exactRule 2 b 2) n
+First.Sizes.mixed_six : First.Sizes.admits (First.Sizes.allowed First.Sizes.mixed) 6
+First.Sizes.admits_add {u : First.Row → Nat → Bool} {n m : Nat} (hn : First.Sizes.admits u n)
+  (hm : First.Sizes.admits u m) : First.Sizes.admits u (n + m)
+First.Sizes.support_period {u : First.Row → Nat → Bool} (h : First.Sizes.Possible u) :
+  ∃ d,
+    First.Sizes.EndsAt (First.Sizes.admits u) d ∧
+      (∀ (n : Nat), First.Sizes.admits u n → d ∣ n) ∧ ∀ (k : Nat), (∀ (n : Nat), First.Sizes.admits u n → k ∣ n) → k ∣ d
+First.Sizes.support_dichotomy (u : First.Row → Nat → Bool) :
+  (∀ (n : Nat), 0 < n → First.Gap.byLabels (First.Gap.eachRow u) n = 0) ∨
+    ∃ d,
+      0 < d ∧
+        (∀ (n : Nat), 0 < First.Gap.byLabels (First.Gap.eachRow u) n → d ∣ n) ∧
+          ∃ N, ∀ (n : Nat), N ≤ n → (0 < First.Gap.byLabels (First.Gap.eachRow u) n ↔ d ∣ n)
+'First.Decision.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Decision.same_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Decision.no_experiment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Decision.prefix_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Decision.move_roundtrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Decision.unpack_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Decision.machine_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Decision.indexed_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Decision.indexed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Decision.no_recognizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Decision.nonsquares_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Decision.no_square_recognizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Balance.back' depends on axioms: [propext]
+'First.Sizes.Balance.symmetry' depends on axioms: [propext]
+'First.Sizes.Balance.members' depends on axioms: [propext]
+'First.Sizes.Balance.totals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Balance.low_group' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Balance.prefixes' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Balance.equation' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Balance.middle_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Balance.fits_outer' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Necessary.separate_tail' does not depend on any axioms
+'First.Sizes.Necessary.labels' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Necessary.separate' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Necessary.turn_app' depends on axioms: [propext]
+'First.Sizes.Necessary.turn_twice' depends on axioms: [propext]
+'First.Sizes.Necessary.unpack_turn' depends on axioms: [propext]
+'First.Sizes.Necessary.separate_turn' depends on axioms: [propext]
+'First.Sizes.Necessary.valid_turn' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Necessary.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Necessary.initial_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Necessary.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Necessary.gaps' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Necessary.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Necessary.lower' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Necessary.upper' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Necessary.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Necessary.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Necessary.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Necessary.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Necessary.balanced_parts' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Necessary.mix' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Sufficient.skip' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Sufficient.attach' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Sufficient.ok' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Sufficient.head' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Sufficient.top_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Sufficient.mid_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Sufficient.bot_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Sufficient.suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Sufficient.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Sufficient.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Sufficient.split_sum' depends on axioms: [propext]
+'First.Sizes.Sufficient.rev_sum_le' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Sufficient.trim_length' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Sufficient.trim_before' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Sufficient.arrangement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Sufficient.lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Sufficient.flat_take' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Sufficient.flat_ok' depends on axioms: [propext]
+'First.Sizes.Sufficient.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.join_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.no_top_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.join_run' depends on axioms: [propext]
+'First.Sizes.join_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.admits_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Additive.many' does not depend on any axioms
+'First.Sizes.Additive.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Additive.fill' depends on axioms: [propext, Quot.sound]
+'First.Sizes.eventual_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.EndsAt.common' depends on axioms: [propext, Quot.sound]
+'First.Sizes.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.fixed_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.outer_length' depends on axioms: [propext]
+'First.Sizes.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.support_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.admits_iff' depends on axioms: [propext]
+'First.Sizes.zero_tail' depends on axioms: [propext, Quot.sound]
+'First.Sizes.zero_prec' depends on axioms: [propext, Quot.sound]
+'First.Sizes.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.populated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.populated_lo' depends on axioms: [propext]
+'First.Sizes.feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.finite_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.rejected_prec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.mixed_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.mixed_needs_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.admits_zero' depends on axioms: [propext]
+'First.Sizes.support_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.support_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Decision.infinite_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Decision.off_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Decision.same_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Decision.positive_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Decision.family_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Decision.no_positive_recognizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.mixed_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Decision.immediate_yes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Decision.explicit_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified all 101 axiom reports.

@@ -109,7 +109,7 @@ theorem size_step {t x y z : Nat} (h : x+y+z = t+1) (h₁ : y ≤ x) (h₂ : z �
     (if z < y then size x (y-1) z else 0) +
     (if 0 < z then size x y (z-1) else 0) := by
   unfold size
-  rw [h, words, if_pos ⟨h₂,h₁⟩,List.length_append,List.length_append]
+  rw [h, words, ite_eq_left ⟨h₂,h₁⟩,List.length_append,List.length_append]
   simp only [branch_length]
   congr 1
   · congr 1
@@ -207,7 +207,7 @@ def topOnly (n z r : Nat) :=
 theorem topOnly_step (n z r : Nat) (h : z+1 ≤ n) :
     topOnly n (z+1) (r+1) = topOnly n z r := by
   unfold topOnly
-  rw [show n+n+(z+1) = n+n+z+1 by omega,words,if_pos ⟨h,Nat.le_refl n⟩]
+  rw [show n+n+(z+1) = n+n+z+1 by omega,words,ite_eq_left ⟨h,Nat.le_refl n⟩]
   by_cases h' : z+1 < n <;>
     simp [branch,h', List.filter_append, List.filter_map, Function.comp_def,firstLen]
 
@@ -220,7 +220,7 @@ theorem filter_false (l : List Word) : l.filter (fun _ => false) = [] := by
 theorem topOnly_stop (n z : Nat) (h : z < n) :
     topOnly n z 0 = size n (n-1) z := by
   unfold topOnly size
-  rw [show n+n+z = n+(n-1)+z+1 by omega, words, if_pos ⟨Nat.le_of_lt h,Nat.le_refl n⟩]
+  rw [show n+n+z = n+(n-1)+z+1 by omega, words, ite_eq_left ⟨Nat.le_of_lt h,Nat.le_refl n⟩]
   by_cases h' : 0 < z <;>
     simp [branch,h,h',List.filter_append,List.filter_map,Function.comp_def,firstLen,filter_true,filter_false]
 
@@ -358,7 +358,7 @@ theorem valid_top {x y z : Nat} (h₁ : y ≤ x) (h₂ : z ≤ y) (w : Word) :
 theorem branch_cons (p : Prop) [Decidable p] (a b : Row) (w : Word) (ws : List Word) :
     (b::w) ∈ branch (decide p) a ws ↔ a = b ∧ p ∧ w ∈ ws := by
   by_cases hp : p
-  · rw [branch,if_pos (decide_eq_true hp),List.mem_map]
+  · rw [branch,ite_eq_left (decide_eq_true hp),List.mem_map]
     constructor
     · rintro ⟨t,ht,e⟩
       obtain ⟨rfl,rfl⟩ := List.cons.inj e
@@ -884,7 +884,7 @@ theorem count_by_length (u : Nat → Bool) (l : List Word) (n : Nat)
     have h := he w (List.mem_cons_self)
     have rest := ih (fun y hy => he y (List.mem_cons_of_mem _ hy))
     rw [yes_cons,rest]
-    simp only [bucket_cons,isum_add,isum_ind,if_pos (show firstLen w<n+1 by omega)]
+    simp only [bucket_cons,isum_add,isum_ind,ite_eq_left (show firstLen w<n+1 by omega)]
 
 theorem selected_sum (u : Nat → Bool) (n : Nat) (hn : 0 < n) :
     (selected u n : Int) =
@@ -1278,7 +1278,7 @@ theorem eliminate {G : Nat → Seq → Prop}
         · obtain ⟨x,hx,xt⟩ := init i (by omega)
           have hg := comb small hx hy (y d) (-(x d)) py
           unfold H Elim.skip
-          rw [if_pos small]
+          rw [ite_eq_left small]
           refine ⟨_,hg,?_⟩
           intro n hn
           by_cases eq : n = d
@@ -1290,7 +1290,7 @@ theorem eliminate {G : Nat → Seq → Prop}
           have x0 : x d = 0 :=
             Classical.byContradiction (fun ne => last (i+1) (by omega) (by omega) ⟨x,hx,xt,ne⟩)
           unfold H Elim.skip
-          rw [if_neg small]
+          rw [ite_eq_right small]
           refine ⟨x,hx,?_⟩
           intro n hn
           by_cases eq : n = d
@@ -1440,7 +1440,7 @@ theorem grade_higher {b y w : Seq} {j k m : Nat}
     .add (scale hg a) (scale hs t),N+L,?_⟩
   intro n hn
   have hpow : (n:Int)^m = (n:Int)^k * (n:Int)^(m-k-1) * n := by
-    rw [← Int.pow_add,← Int.pow_succ,show k+(m-k-1)+1=m by omega]
+    rw [← Int.pow_add,← Int.pow_succ,show Nat.succ (k+(m-k-1))=m by omega]
   dsimp only
   rw [H n (by omega),W n (by omega)]
   simp only [lead,hpow]
@@ -1684,7 +1684,7 @@ theorem Lead.lag (hx : Lead f p x) (j : Nat) (hj : 0 < j) :
   obtain ⟨h,hh,u⟩ := past_lag hg j
   refine ⟨.const 0,_,.add (.term j hj q hq) hh,N+j,?_⟩
   intro n hn
-  rw [Pull.lag,if_pos (by omega),en _ (by omega),e n (by omega),u n (by omega),
+  rw [Pull.lag,ite_eq_left (by omega),en _ (by omega),e n (by omega),u n (by omega),
       Int.zero_mul,Int.zero_add]
 
 theorem Lead.euler (hx : Lead f p x) : Lead f (fun n => (n:Int)*p n) (E x) := by
@@ -1803,7 +1803,12 @@ theorem pull_past {g : Seq} (hg : Past (T f) g) :
     obtain ⟨x,hx,N,ex⟩ := ih
     obtain ⟨y,hy,M,ey⟩ := ik
     refine ⟨mix 1 1 x y,?_,N+M,?_⟩
-    · simpa only [mix,Int.one_mul,Int.add_zero] using hx.mix hy 1 1
+    · have h := hx.mix hy 1 1
+      have hz : mix 1 1 (fun _ => 0) (fun _ => 0) = (fun _ => 0) := by
+        funext n
+        simp [mix]
+      rw [hz] at h
+      exact h
     · intro n hn
       rw [T_mix]
       simp [mix,ex n (by omega),ey n (by omega)]
@@ -1917,8 +1922,8 @@ theorem initial (u : Nat → Bool) (h : Periodic u) :
   have hs : Short (N+3*d) (step d (step d (step d (weighted u)))) := by
     intro n hn
     have he := hN n (by omega)
-    simp only [step,mix,lag,if_pos (show d ≤ n by omega),if_pos (show d ≤ n-d by omega),
-      if_pos (show d ≤ n-2*d by omega),show n-2*d-d = n-3*d by omega,
+    simp only [step,mix,lag,ite_eq_left (show d ≤ n by omega),ite_eq_left (show d ≤ n-d by omega),
+      ite_eq_left (show d ≤ n-2*d by omega),show n-2*d-d = n-3*d by omega,
       show n-d-d = n-2*d by omega]
     omega
   refine ⟨d,hd,N+3*d+3,?_⟩
@@ -2668,7 +2673,7 @@ theorem opposite_extensions (u : Nat → Bool) (N : Nat) :
       PRec (fun n => (selected v n : Int)) ∧ ¬ PRec (fun n => (selected w n : Int)) := by
   refine ⟨extend u (fun _ => false) N,extend u squares N,?_,?_,?_⟩
   · intro n hn
-    have h (v : Nat → Bool) (i : Nat) (hi : i ≤ N) : extend u v N i = u i := if_pos hi
+    have h (v : Nat → Bool) (i : Nat) (hi : i ≤ N) : extend u v N i = u i := ite_eq_left hi
     exact ⟨h _ n hn,h _ n hn,agree_counts _ _ N (h _) _ hn,agree_counts _ _ N (h _) _ hn⟩
   · rw [first_run_boundary,extend_iff]
     exact ⟨1,by decide,0,fun _ _ => rfl⟩

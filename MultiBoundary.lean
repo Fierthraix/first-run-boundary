@@ -396,7 +396,7 @@ def evaluate (f : Seq) (d : Nat) (p : Nat → Seq) (n : Nat) : Int :=
 theorem eval_delta (f : Seq) {d i : Nat} (l n : Nat) (h : i < d) :
     evaluate f d (delta i l) n = col f i l n := by
   have e : col f i l n = isum d (fun s => if i=s then col f i l n else 0) := by
-    rw [Normalize.isum_ind,if_pos h]
+    rw [Normalize.isum_ind,ite_eq_left h]
   rw [e]
   apply isum_congr
   intro s _
@@ -839,13 +839,13 @@ theorem restore (A B : Nat → Nat) (P : Nat → Prop) [DecidablePred P]
     cases n with
     | zero => omega
     | succ n =>
-      rw [hs,hN n (by omega),if_pos (hm m n (by omega) hP),Nat.add_zero]
+      rw [hs,hN n (by omega),ite_eq_left (hm m n (by omega) hP),Nat.add_zero]
   · refine ⟨c+1,N+1,?_⟩
     intro n hn
     cases n with
     | zero => omega
     | succ n =>
-      rw [hs,hN n (by omega),if_neg (fun he => h ⟨n,he⟩)]
+      rw [hs,hN n (by omega),ite_eq_right (fun he => h ⟨n,he⟩)]
 
 theorem axis (U : Nat → Nat → Prop) [DecidableRel U]
     (hu : ∀ j k j' k', j ≤ j' → k ≤ k' → U j k → U j' k')
@@ -1517,7 +1517,7 @@ theorem skip (a : Row) (k m : Nat) (v : Word) :
   induction m generalizing k with
   | zero => simp
   | succ m ih =>
-    rw [List.replicate_succ, List.cons_append, remaining, if_pos rfl, ih,
+    rw [List.replicate_succ, List.cons_append, remaining, ite_eq_left rfl, ih,
       show k+1+m = k+(m+1) by omega]
 
 theorem first (a : Row) (m : Nat) (hm : 0 < m) (v : Word) :
@@ -1540,14 +1540,14 @@ theorem scale_remaining (d : Nat) (hd : 0 < d) (a : Row) (k : Nat) (w : Word) :
     conv => rhs; rw [remaining]
     by_cases h : a = b
     · subst b
-      rw [if_pos rfl, skip, ← Nat.mul_succ, ih]
-    · rw [if_neg h]
+      rw [ite_eq_left rfl, skip, ← Nat.mul_succ, ih]
+    · rw [ite_eq_right h]
       have e : remaining a (d*k) (List.replicate d b ++ stretch d w) =
           d*k :: lengths (List.replicate d b ++ stretch d w) := by
         cases d with
         | zero => omega
         | succ d =>
-          rw [List.replicate_succ, List.cons_append, remaining, if_neg h, lengths]
+          rw [List.replicate_succ, List.cons_append, remaining, ite_eq_right h, lengths]
       rw [e, first b d hd, show remaining b d (stretch d w) =
         dilate d (remaining b 1 w) by simpa using ih b 1]
       rfl
@@ -1583,9 +1583,9 @@ theorem cut (a : Row) (k : Nat) (w : Word) :
     · subst b
       obtain ⟨m, v, eq, hv, he⟩ := ih (k+1)
       exact ⟨m+1, v, by rw [List.replicate_succ, List.cons_append, ←eq], hv, by
-        rw [remaining, if_pos rfl, he, show k+1+m = k+(m+1) by omega]⟩
+        rw [remaining, ite_eq_left rfl, he, show k+1+m = k+(m+1) by omega]⟩
     · exact ⟨0, b :: w, rfl, by simpa using Ne.symm h, by
-        rw [remaining, if_neg h, lengths, Nat.add_zero]⟩
+        rw [remaining, ite_eq_right h, lengths, Nat.add_zero]⟩
 
 theorem glue (a : Row) (k : Nat) (v : Word) (hv : v.head? ≠ some a) :
     remaining a k v = k :: lengths v := by
@@ -1593,7 +1593,7 @@ theorem glue (a : Row) (k : Nat) (v : Word) (hv : v.head? ≠ some a) :
   | nil => rfl
   | cons b w =>
     have h : a ≠ b := Ne.symm (by simpa using hv)
-    rw [remaining, if_neg h, lengths]
+    rw [remaining, ite_eq_right h, lengths]
 
 theorem reps (a : Row) (m n : Nat) :
     List.replicate m a ++ List.replicate n a = List.replicate (m+n) a := by
@@ -1745,11 +1745,11 @@ namespace Dilation
 
 theorem at_multiple (d : Nat) (hd : 0 < d) (f : Seq) (n : Nat) :
     insertZeros d f (d*n) = f n := by
-  rw [insertZeros, if_pos (Nat.mod_eq_zero_of_dvd (Nat.dvd_mul_right d n)),
+  rw [insertZeros, ite_eq_left (Nat.mod_eq_zero_of_dvd (Nat.dvd_mul_right d n)),
     Nat.mul_div_cancel_left n hd]
 
 theorem off {d n : Nat} (f : Seq) (h : ¬ d ∣ n) : insertZeros d f n = 0 := by
-  rw [insertZeros, if_neg (fun he => h (Nat.dvd_of_mod_eq_zero he))]
+  rw [insertZeros, ite_eq_right (fun he => h (Nat.dvd_of_mod_eq_zero he))]
 
 theorem sample_poly (d : Nat) {p : Seq} (hp : Poly p) :
     Poly (fun n => p (d*n)) := by
@@ -1941,13 +1941,13 @@ theorem resolution_count (m : Nat) (_hm : 0 < m) (R : Nat → Rule)
       · rw [z,Nat.zero_mul] at e
         omega
       · exact Nat.pos_of_ne_zero z
-    rw [if_pos h]
+    rw [ite_eq_left h]
     have ht := stretch_counts (n/m) m hd (R (n/m))
     rw [e] at ht
     refine Eq.trans (replace_rule n _ _ ?_) ht
     intro t he
     simp only [resolution,he,Nat.mul_div_cancel_left _ (show 0 < 3 by decide),h,↓reduceIte]
-  · rw [if_neg h,← rule_false n]
+  · rw [ite_eq_right h,← rule_false n]
     apply replace_rule
     intro t he
     simp [resolution,he,Nat.mul_div_cancel_left _ (show 0 < 3 by decide),h]
@@ -2282,7 +2282,7 @@ theorem splice_iff (R T : Rule) (B : Nat) :
     intro n hn
     apply replace_rule
     intro t ht
-    exact if_neg (by omega : ¬ t.sum ≤ B)
+    exact ite_eq_right (by omega : ¬ t.sum ≤ B)
   exact ⟨Clock.prec_eventually he,
     Clock.prec_eventually (N := B+1) (fun n hn => (he n hn).symm)⟩
 
@@ -2292,7 +2292,7 @@ theorem opposite_rules (R : Rule) (B : Nat) :
   refine ⟨splice R (onlyFirst (fun r => r%2 == 0)) B,
     splice R (onlyFirst squares) B,?_,?_,?_⟩
   · intro t ht
-    exact ⟨if_pos ht,if_pos ht⟩
+    exact ⟨ite_eq_left ht,ite_eq_left ht⟩
   · rw [splice_iff,onlyFirst_eq]
     exact even_first
   · rw [splice_iff,onlyFirst_eq]

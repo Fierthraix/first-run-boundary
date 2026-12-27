@@ -1,8 +1,8 @@
-Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
-Stock Lean release. Imports MultiBoundary and FirstBoundary, using bundled Init only.
-bbeb01f52a4422d7843e4e143876d97a4f6d8442a0e752e7430df88e30fdde42  FirstBoundary.lean
-20599cee94147708db291d3aa7a626f91e6ac93cd7d15e3e939c2ae98582b569  MultiBoundary.lean
-1a5e2bb9492eda84b99505d9056f77519ea0cd9c57bd338e495c1cdb7ca5614c  UniformRuns.lean
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Stock Lean release, bundled Init and this project. No mathlib dependency.
+f02e3d0deea404cb2456d21942df525778edf9b6741633c85f2c24612f6ed865  FirstBoundary.lean
+1bf96c2cc36e60a7df42d0274ff5f90e0dda0069da3f8e3b3b350d08419162ea  MultiBoundary.lean
+ae21f1c36c48623d469c85842f9f9d32f222e889f87dcbeeee4d13291ac4557f  UniformRuns.lean
 First.Uniform.odd_difference {u v : Nat → Bool} {n : Nat} (hn : 0 < n) (h : ∀ (i : Nat), 0 < i → i < n → u i = v i)
   (hu : u n = false) (hv : v n = true) : (First.Uniform.counts v n - First.Uniform.counts u n) % 2 = 1
 First.Uniform.parity_bijection (target : First.Uniform.Bits) :
@@ -174,7 +174,7 @@ First.RowSteps.row_classification (u : First.RowSteps.Rule3) :
 'First.Uniform.tally_large' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.Uniform.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.Uniform.position' depends on axioms: [propext, Classical.choice, Quot.sound]
-'First.Uniform.extends_mask' depends on axioms: [propext, Quot.sound]
+'First.Uniform.extends_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.Uniform.test_at' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.Uniform.data_at' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.Uniform.masks_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -189,7 +189,7 @@ First.RowSteps.row_classification (u : First.RowSteps.Rule3) :
 'First.Uniform.example_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.Uniform.success_cardinality' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.Uniform.forcing_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
-'First.Uniform.infinite_squares' depends on axioms: [propext, Quot.sound]
+'First.Uniform.infinite_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.Uniform.square_lock' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.Uniform.Capacity.Built.vanish' depends on axioms: [propext]
 'First.Uniform.Capacity.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -223,7 +223,7 @@ First.RowSteps.row_classification (u : First.RowSteps.Rule3) :
 'First.Uniform.Capacity.trained_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.Uniform.Capacity.train_prefix' depends on axioms: [propext, Quot.sound]
 'First.Uniform.Capacity.settle' depends on axioms: [propext, Classical.choice, Quot.sound]
-'First.Uniform.Capacity.accepts_iff' depends on axioms: [propext, Quot.sound]
+'First.Uniform.Capacity.accepts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.Uniform.Capacity.learn' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.Uniform.Capacity.recover_from_rejection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.Uniform.Capacity.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -231,22 +231,22 @@ First.RowSteps.row_classification (u : First.RowSteps.Rule3) :
 'First.Uniform.Capacity.preceding' depends on axioms: [propext]
 'First.Uniform.Capacity.allows_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.Uniform.Capacity.forces_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'First.Uniform.Capacity.allows_before' depends on axioms: [Quot.sound]
-'First.Uniform.Capacity.generate_eq' depends on axioms: [propext, Quot.sound]
-'First.Uniform.Capacity.valid_iff' depends on axioms: [propext, Quot.sound]
-'First.Uniform.Capacity.generated' depends on axioms: [propext, Quot.sound]
+'First.Uniform.Capacity.allows_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.Capacity.generate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.Capacity.valid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Uniform.Capacity.generated' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.Uniform.Capacity.generator_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
-'First.Uniform.switched_off' depends on axioms: [propext, Quot.sound]
+'First.Uniform.switched_off' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.Uniform.event_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.Uniform.finite_observations' depends on axioms: [propext, Classical.choice, Quot.sound]
-'First.Uniform.Capacity.licensed_before' depends on axioms: [propext, Quot.sound]
+'First.Uniform.Capacity.licensed_before' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.Uniform.Capacity.unique_total' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.Uniform.Capacity.licensed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'First.Uniform.Capacity.past_license' depends on axioms: [propext, Quot.sound]
+'First.Uniform.Capacity.past_license' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.Uniform.Capacity.profile_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.Uniform.Capacity.length_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
-'First.RowSteps.lower' depends on axioms: [propext, Quot.sound]
-'First.RowSteps.block' depends on axioms: [propext, Quot.sound]
+'First.RowSteps.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.RowSteps.block' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.RowSteps.top_first' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.RowSteps.both' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.RowSteps.mid' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -260,14 +260,14 @@ First.RowSteps.row_classification (u : First.RowSteps.Rule3) :
 'First.RowSteps.once' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.RowSteps.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.RowSteps.current' depends on axioms: [propext, Classical.choice, Quot.sound]
-'First.RowSteps.five' depends on axioms: [propext, Quot.sound]
+'First.RowSteps.five' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.RowSteps.earlier_total' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.RowSteps.branch_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
-'First.RowSteps.branch_eval' depends on axioms: [propext, Quot.sound]
+'First.RowSteps.branch_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.RowSteps.same_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.RowSteps.row_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
-'First.RowSteps.extremes' depends on axioms: [propext, Quot.sound]
+'First.RowSteps.extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.RowSteps.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
-'First.RowSteps.sharp_data' depends on axioms: [propext, Quot.sound]
-'First.RowSteps.sharp' depends on axioms: [propext, Quot.sound]
+'First.RowSteps.sharp_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.RowSteps.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 Verified all 166 axiom reports.

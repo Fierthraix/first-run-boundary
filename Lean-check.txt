@@ -1,6 +1,6 @@
-Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
-Stock Lean release, implicit Init only. No mathlib or external packages.
-bbeb01f52a4422d7843e4e143876d97a4f6d8442a0e752e7430df88e30fdde42  FirstBoundary.lean
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Stock Lean release, bundled Init and this project. No mathlib dependency.
+f02e3d0deea404cb2456d21942df525778edf9b6741633c85f2c24612f6ed865  FirstBoundary.lean
 First.mem_tableaux (n : Nat) (w : First.Word) :
   w ∈ First.tableaux n ↔
     List.count First.Row.bottom w = n ∧
@@ -133,11 +133,11 @@ First.opposite_extensions (u : Nat → Bool) (N : Nat) :
 'First.Elim.rightmost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.Elim.increasing' depends on axioms: [propext, Quot.sound]
 'First.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
-'First.Rank.powers' does not depend on any axioms
+'First.Rank.powers' depends on axioms: [propext, Quot.sound]
 'First.Rank.shift_poly' depends on axioms: [propext]
 'First.Rank.scale' depends on axioms: [propext, Quot.sound]
 'First.Rank.shift_past' depends on axioms: [propext, Quot.sound]
-'First.Rank.lead_poly' does not depend on any axioms
+'First.Rank.lead_poly' depends on axioms: [propext, Quot.sound]
 'First.Rank.lead_often' depends on axioms: [propext, Quot.sound]
 'First.Rank.grade_basic' depends on axioms: [propext]
 'First.Rank.lower_shift' depends on axioms: [propext, Quot.sound]
@@ -215,8 +215,8 @@ First.opposite_extensions (u : Nat → Bool) (N : Nat) :
 'First.Pull.direct_prec' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.periodic_odd' depends on axioms: [propext]
 'First.periodic_even' depends on axioms: [propext]
-'First.squares_iff' depends on axioms: [propext, Quot.sound]
-'First.not_periodic_squares' depends on axioms: [propext, Quot.sound]
+'First.squares_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.not_periodic_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.first_run_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.even_first' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.odd_first' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -227,8 +227,8 @@ First.opposite_extensions (u : Nat → Bool) (N : Nat) :
 'First.Search.level_mono' depends on axioms: [propext, Quot.sound]
 'First.Search.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.Search.moves_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'First.Search.sparse_spec' depends on axioms: [propext, Quot.sound]
-'First.Search.sparse_iff' depends on axioms: [propext, Quot.sound]
+'First.Search.sparse_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Search.sparse_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.Search.mem_pairs' depends on axioms: [propext, Quot.sound]
 'First.Search.constants_sound' depends on axioms: [propext, Quot.sound]
 'First.Search.constants_full' depends on axioms: [propext, Quot.sound]
@@ -238,7 +238,7 @@ First.opposite_extensions (u : Nat → Bool) (N : Nat) :
 'First.Search.pasts_full' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.Search.test_spec' does not depend on any axioms
 'First.Search.trials_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'First.Search.probe_square' depends on axioms: [propext, Quot.sound]
+'First.Search.probe_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.Search.probe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.Search.reduce_first' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.Search.encode_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -248,7 +248,7 @@ First.opposite_extensions (u : Nat → Bool) (N : Nat) :
 'First.onlyFirst_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.all_to_first' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.firstTest_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
-'First.firstTest_square' depends on axioms: [propext, Quot.sound]
+'First.firstTest_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'First.extend_iff' depends on axioms: [propext, Quot.sound]

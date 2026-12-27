@@ -1,5 +1,19 @@
 # Which run restrictions preserve polynomial recurrences?
 
+## What can a finite test decide?
+
+[Proof and scope](Decisions.md) · [Lean source](Decisions.lean) · [Verification](Decision-check.txt) · [Exact tests](Support-tests.txt)
+
+**Existence has a simple arithmetic test.** Given three nonempty finite sets of allowed positive lengths, let $a,b,c$ be their minima in row order and $A,M,C$ their maxima. Some positive width admits a tableau exactly when
+
+$$ A\ge b,\qquad C\ge b,\qquad M(a+c)>ac. $$
+
+An empty set makes every positive width impossible. `First.Sizes.feasible_iff` verifies the finite test. `First.Sizes.support_iff` extends the result to arbitrary sets using threshold witnesses. Whenever any positive width works, the supported widths eventually consist of all multiples of their greatest common divisor.
+
+**General recognition of P-recursiveness fails.** `First.Decision.no_positive_recognizer` gives a concrete family of rules specified by one integer. No binary-tape Turing machine recognizes exactly its successful indices. Each membership query terminates. Every width has a positive count, and only square lengths above an arbitrary cutoff can be forbidden. This leaves open the decision problem for restricted input formats such as finite lists.
+
+## Generating successful rules
+
 **An exact way to generate the run restrictions whose three-row tableau counts satisfy polynomial recurrences.** Start with a finite prefix. Learn a list of linear tests by integer elimination. Then try each possible extension of the allowed lengths, one width at a time.
 
 [Proof and scope](Uniform-runs.md) · [Lean source](UniformRuns.lean) · [Verification report](Uniform-check.txt) · [Exact experiments](Mask-tests.txt)
@@ -87,28 +101,32 @@ Here `Periodic` means eventual periodicity, with positive period. `PRec` uses in
 
 ## Reproduce the verification
 
-Use stock Lean 4.24.0, pinned by [lean-toolchain](lean-toolchain), and Python 3.8 or later on macOS or Linux. The reference build uses the arm64 macOS release at commit `797c613eb9b6d4ec95db23e3e00af9ac6657f24b`. All three files use only Lean's bundled Init and this repository. No mathlib dependency is needed.
+Use stock Lean 4.36.0, pinned by [lean-toolchain](lean-toolchain), and Python 3.8 or later on macOS or Linux. The reference build uses the arm64 macOS release at commit `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`. All four files use only Lean's bundled Init and this repository. No mathlib dependency is needed. Run `lake build` for the standard package build. The commands below also check each theorem report and reproduce the numerical experiments.
 
 ~~~sh
 set -e
 lean --version
 mkdir -p build
-lean -j1 -M 1400 -o build/FirstBoundary.olean FirstBoundary.lean > build/first.log 2>&1
-LEAN_PATH="$PWD/build" lean -j1 -M 1450 -o build/MultiBoundary.olean MultiBoundary.lean > build/multi.log 2>&1
-LEAN_PATH="$PWD/build" lean -j1 -M 1400 -o build/UniformRuns.olean UniformRuns.lean > build/uniform.log 2>&1
+lean -j1 -M 1350 -o build/FirstBoundary.olean FirstBoundary.lean > build/first.log 2>&1
+LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/MultiBoundary.olean MultiBoundary.lean > build/multi.log 2>&1
+LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/UniformRuns.olean UniformRuns.lean > build/uniform.log 2>&1
+LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/Decisions.olean Decisions.lean > build/decision.log 2>&1
 python3 -B audit.py build/first.log
 python3 -B audit.py build/multi.log MultiBoundary
 python3 -B audit.py build/uniform.log UniformRuns
+python3 -B audit.py build/decision.log Decisions
 python3 -B check_small.py
 python3 -B check_rank.py
 python3 -B check_rank.py --json > build/ranks.json
 cmp build/ranks.json Rank-certificates.json
 { python3 -B check_masks.py && python3 -B check_rows.py && python3 -B check_training.py; } > build/masks.txt
 cmp build/masks.txt Mask-tests.txt
+python3 -B check_support.py > build/support.txt
+cmp build/support.txt Support-tests.txt
 shasum -a 256 -c SHA256SUMS
 ~~~
 
-[Lean-check.txt](Lean-check.txt), [Multi-check.txt](Multi-check.txt) and [Uniform-check.txt](Uniform-check.txt) record 219, 175 and 166 theorem reports respectively, 560 in total. The audit pairs every named theorem with its `#print axioms` output and permits only `propext`, `Classical.choice` and `Quot.sound`.
+[Lean-check.txt](Lean-check.txt), [Multi-check.txt](Multi-check.txt), [Uniform-check.txt](Uniform-check.txt) and [Decision-check.txt](Decision-check.txt) record 219, 175, 166 and 101 theorem reports respectively, 661 in total. The audit pairs every named theorem with its `#print axioms` output and permits only `propext`, `Classical.choice` and `Quot.sound`.
 
 The independent Python checks enumerate increasing row fillings through width five, compare all first-run counts through width 32, check 37 masks and test the transform identities through degree 32. They also verify [finite rank certificates](Rank-certificates.json) for eleven run restrictions at six degrees. Lean uses no numerical tests as premises. The explicit two-sided inverse in Python is an additional finite check. The first-run Lean argument uses injectivity and operator identities instead.
 
