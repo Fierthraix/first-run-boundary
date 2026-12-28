@@ -1,0 +1,293 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Stock Lean release with bundled Init. No mathlib dependency.
+f02e3d0deea404cb2456d21942df525778edf9b6741633c85f2c24612f6ed865  FirstBoundary.lean
+1bf96c2cc36e60a7df42d0274ff5f90e0dda0069da3f8e3b3b350d08419162ea  MultiBoundary.lean
+ae21f1c36c48623d469c85842f9f9d32f222e889f87dcbeeee4d13291ac4557f  UniformRuns.lean
+71867e5f549836740864d0ec54938871e3731bf28be83bf9431a3783286085f1  Decisions.lean
+0e3a4de5c9c082967c1b1d769ceca2ca83bedded74f40e6d55484269d7468180  FiniteLists.lean
+e55fcd6e62c62eee2fb54a933d31fcda543f67d3232050caee476ef1b532359f  RunBlocks.lean
+606127ea4ad03701ef148e343dc04bd5afe2426c1a929df678c01031cff39213  TraceTest.lean
+29cab5c05611e1d893595deabd4bbee70479503bfa360746ccdd2c30cb972823  SignedWalk.lean
+88f3f20c3ba22865888c2b920bd511c8df1f788258a229d10b83c968411438e1  Coercive.lean
+71f107d0235f562bf65e6e72c59fc8e1ef1c7d775ea49156b04a6c7b56841ef8  Reflection.lean
+dd4625843f7d9b503f9e7171a52e808a2524fbd562ec609117e1d42b2db477eb  CornerBounds.lean
+a061f145775c650ec2fa1946ee004a01c40203002d2bb94217ea63d7d1f7ca29  LogObstruction.lean
+5d95317251cc6c3373038476cb0f8cc4dc970abba04b3dafc4d9648a5f05c28b  LeadingTerms.lean
+a8d68d72b34cd7f1c4c49378f39fb78e00617a2bf2d47a17dadaf57a1f6ddc64  OriginEuler.lean
+
+SignedWalk.lean
+First.OneTwo.fresh_resolves : First.OneTwo.Resolves First.OneTwo.fresh
+First.OneTwo.resolves_iff (f : First.OneTwo.Series) : First.OneTwo.Resolves f ↔ f = First.OneTwo.fresh
+First.OneTwo.origin_series {f : First.OneTwo.Series} (h : First.OneTwo.Resolves f) (n : Nat) :
+  f n 0 0 = if 3 ∣ n then First.Sizes.totals First.OneTwo.runs12 (n / 3) else 0
+First.OneTwo.recurrence_iff {f : First.OneTwo.Series} (h : First.OneTwo.Resolves f) :
+  First.PRec (First.OneTwo.origin f) ↔ First.PRec (First.Sizes.totals First.OneTwo.runs12)
+First.OneTwo.order_iff {f : First.OneTwo.Series} (h : First.OneTwo.Resolves f) (r : Nat) :
+  First.Lags.AtMost (First.OneTwo.origin f) r ↔ First.Lags.AtMost (First.Sizes.totals First.OneTwo.runs12) (r / 3)
+First.Sizes.Scaling.scaled_total (d : Nat) (hd : 0 < d) (s : First.Sizes.Data) (n : Nat) :
+  First.Sizes.totals (First.Sizes.Scaling.scaled d s) n = if d ∣ n then First.Sizes.totals s (n / d) else 0
+First.Sizes.Scaling.scaled_recurrence (d : Nat) (hd : 0 < d) (s : First.Sizes.Data) :
+  First.PRec (First.Sizes.totals (First.Sizes.Scaling.scaled d s)) ↔ First.PRec (First.Sizes.totals s)
+First.Sizes.Scaling.scaled_order (d : Nat) (hd : 0 < d) (s : First.Sizes.Data) (r : Nat) :
+  First.Lags.AtMost (First.Sizes.totals (First.Sizes.Scaling.scaled d s)) r ↔
+    First.Lags.AtMost (First.Sizes.totals s) (r / d)
+First.OneTwo.double_walk {f : First.OneTwo.Series} (h : First.OneTwo.Resolves f) (d : Nat) (hd : 0 < d) (n : Nat) :
+  First.Sizes.totals (First.OneTwo.runsDouble d) n = if d ∣ n then f (3 * (n / d)) 0 0 else 0
+First.OneTwo.double_minimal (d : Nat) (hd : 0 < d) (r : Nat) :
+  First.Lags.Minimal (First.Sizes.totals (First.OneTwo.runsDouble d)) r ↔
+    ∃ k, r = d * k ∧ First.Lags.Minimal (First.Sizes.totals First.OneTwo.runs12) k
+'First.OneTwo.raw_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.raw_invalid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.next_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.raw_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.shift_plus' depends on axioms: [propext, Quot.sound]
+'First.OneTwo.shift_minus' depends on axioms: [propext, Quot.sound]
+'First.OneTwo.expand_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.three_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.shift_zero' depends on axioms: [propext, Quot.sound]
+'First.OneTwo.after_fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.after_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.after_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.fresh_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.twice_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.once_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.straight_top' depends on axioms: [propext, Quot.sound]
+'First.OneTwo.straight_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.straight_bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.SignedWalk.0.First.OneTwo.zero_sum' depends on axioms: [propext]
+'First.OneTwo.weighted_step' depends on axioms: [propext, Quot.sound]
+'First.OneTwo.signed_eq' depends on axioms: [propext, Quot.sound]
+'First.OneTwo.initial_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.initial_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.shift_ext' depends on axioms: [propext, Quot.sound]
+'First.OneTwo.initial_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.signed_ext' depends on axioms: [propext, Quot.sound]
+'First.OneTwo.fresh_resolves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.unique' depends on axioms: [propext, Quot.sound]
+'First.OneTwo.resolves_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.origin_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.origin_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.origin_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.origin_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.origin_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.recurrence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.order_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Scaling.allowed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Scaling.allowed_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.SignedWalk.0.First.Sizes.Scaling.change_row' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Scaling.finish_stretch' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Scaling.blocks_stretch' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Scaling.test_stretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Scaling.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Scaling.counted_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Scaling.on_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Scaling.off_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Scaling.scaled_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Scaling.scaled_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Scaling.scaled_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Scaling.scaled_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Scaling.scaled_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.double_eq' depends on axioms: [propext, Quot.sound]
+'First.OneTwo.double_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.double_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.double_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.double_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.double_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.family_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Coercive.lean
+First.OneTwo.critical_sharp.{u} {K : Type u} [Lean.Grind.Field K] [LE K] [LT K] [Std.LawfulOrderLT K]
+  [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K] {t q s : K} (ht : 0 < t) (he : 2 * (t * t + t) = 1)
+  (hc : q ^ 2 + s ^ 2 = 1) : 4 * t * (1 - q) ≤ 3 - 9 * First.OneTwo.symbolRe t q s
+First.OneTwo.critical_coercivity.{u} {K : Type u} [Lean.Grind.Field K] [LE K] [LT K] [Std.LawfulOrderLT K]
+  [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K] {t x a y b z c : K} (ht : 0 < t) (he : 2 * (t * t + t) = 1)
+  (hx : x ^ 2 + a ^ 2 = 1) (hy : y ^ 2 + b ^ 2 = 1) (hz : z ^ 2 + c ^ 2 = 1) :
+  (1 - x) ^ 2 + a ^ 2 + ((1 - y) ^ 2 + b ^ 2) + ((1 - z) ^ 2 + c ^ 2) ≤
+    13 * (1 - First.OneTwo.symbolRe t x a - First.OneTwo.symbolRe t y b - First.OneTwo.symbolRe t z c)
+First.OneTwo.subcritical_mass_pos.{u} {K : Type u} [Lean.Grind.Field K] [LE K] [LT K] [Std.LawfulOrderLT K]
+  [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K] {t : K} (ht : 0 < t) (he : 2 * (t * t + t) < 1) :
+  0 < 1 - 3 * First.OneTwo.radial t
+First.OneTwo.subcritical_coercivity.{u} {K : Type u} [Lean.Grind.Field K] [LE K] [LT K] [Std.LawfulOrderLT K]
+  [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K] {t x a y b z c : K} (ht : 0 < t) (he : 2 * (t * t + t) ≤ 1)
+  (hx : x ^ 2 + a ^ 2 = 1) (hy : y ^ 2 + b ^ 2 = 1) (hz : z ^ 2 + c ^ 2 = 1) :
+  9 * (1 - 3 * First.OneTwo.radial t) + t * ((1 - x) ^ 2 + a ^ 2 + ((1 - y) ^ 2 + b ^ 2) + ((1 - z) ^ 2 + c ^ 2)) ≤
+    9 * (1 - First.OneTwo.symbolRe t x a - First.OneTwo.symbolRe t y b - First.OneTwo.symbolRe t z c)
+'First.OneTwo.den_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.symbolRe_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.critical_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.critical_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.critical_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.den_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.unit_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.critical_poly_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.critical_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.critical_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.critical_coercivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.radialDen_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.den_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.subcritical_den_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.gapFactor_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.subcritical_poly_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.radial_gap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.subcritical_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.subcritical_coercivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.subcritical_mass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Reflection.lean
+First.OneTwo.Reflection.wall_remainder.{u} {K : Type u} [Lean.Grind.Field K] (t u : K)
+  (hd : First.OneTwo.Reflection.D (t * u) ≠ 0) (n : Nat) :
+  First.OneTwo.Reflection.r (t * u) - First.OneTwo.Reflection.cut (t * u) n =
+    (t * u) ^ n * First.OneTwo.Reflection.defect t u n
+First.OneTwo.Reflection.wall_cancel.{u} {K : Type u} [Lean.Grind.Field K] (t u v b : K)
+  (hb : First.OneTwo.Reflection.d t b ≠ 0) (n : Nat) :
+  First.OneTwo.Reflection.ordinary t u b * First.OneTwo.Reflection.defect t v n -
+        First.OneTwo.Reflection.ordinary t v b * First.OneTwo.Reflection.defect t u n +
+      First.OneTwo.Reflection.extra t u v b * First.OneTwo.Reflection.defect t b n =
+    0
+First.OneTwo.Reflection.symbol_reflection.{u} {K : Type u} [Lean.Grind.Field K] {t R u v a b : K}
+  (hu : First.OneTwo.Reflection.D (t * u) ≠ 0) (hv : First.OneTwo.Reflection.D (t * v) ≠ 0)
+  (ha : First.OneTwo.Reflection.D (t * a) ≠ 0) (hb : First.OneTwo.Reflection.D (t * b) ≠ 0)
+  (hr : First.OneTwo.Reflection.r (t * u) + First.OneTwo.Reflection.r (t * v) = 2 - R) (hp : a * b = u * v)
+  (hs : (R - 1) * t * (u + v + a + b) = 1 - R * (1 + t ^ 2 * u * v)) :
+  First.OneTwo.Reflection.r (t * a) + First.OneTwo.Reflection.r (t * b) =
+    First.OneTwo.Reflection.r (t * u) + First.OneTwo.Reflection.r (t * v)
+First.OneTwo.Reflection.action_eq.{u} {K : Type u} [Lean.Grind.Field K] {t s x y z : K} (i j : Nat) (hp : x * y * z = 1)
+  (hy : First.OneTwo.Reflection.D (t * y) ≠ 0) (hz : First.OneTwo.Reflection.D (t * z) ≠ 0)
+  (hs : s = First.OneTwo.Reflection.r (t * x) + First.OneTwo.Reflection.r (t * y) + First.OneTwo.Reflection.r (t * z)) :
+  First.OneTwo.Reflection.action t s i j x y z =
+    First.OneTwo.Reflection.west t i j y z + First.OneTwo.Reflection.south t i j x z
+First.OneTwo.Reflection.two_walls.{u} {K : Type u} [Lean.Grind.Field K] {t x y z : K}
+  (p : First.OneTwo.Reflection.Branch t x y) (q : First.OneTwo.Reflection.Branch t y z)
+  (w : First.OneTwo.Reflection.Branch t z x) {s : K} (hp : x * y * z = 1) (hx : First.OneTwo.Reflection.D (t * x) ≠ 0)
+  (hy : First.OneTwo.Reflection.D (t * y) ≠ 0) (hz : First.OneTwo.Reflection.D (t * z) ≠ 0)
+  (hs : s = First.OneTwo.Reflection.r (t * x) + First.OneTwo.Reflection.r (t * y) + First.OneTwo.Reflection.r (t * z))
+  (i j : Nat) :
+  First.OneTwo.Reflection.packet p q w s i j + First.OneTwo.Reflection.packet q w p s i j +
+      First.OneTwo.Reflection.packet w p q s i j =
+    First.OneTwo.Reflection.corner p q w i j + First.OneTwo.Reflection.corner q w p i j +
+      First.OneTwo.Reflection.corner w p q i j
+'First.OneTwo.Reflection.defect_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Reflection.defect_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Reflection.wall_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Reflection.extra_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Reflection.0.First.OneTwo.Reflection.linear_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Reflection.wall_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Reflection.pair_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Reflection.0.First.OneTwo.Reflection.pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Reflection.other_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Reflection.symbol_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Reflection.0.First.OneTwo.Reflection.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Reflection.action_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Reflection.cancel_west' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Reflection.cancel_south' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Reflection.0.First.OneTwo.Reflection.packet_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Reflection.two_walls' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CornerBounds.lean
+First.OneTwo.corner_bounds.{u} {K : Type u} [Lean.Grind.Field K] [LE K] [LT K] [Std.LawfulOrderLT K]
+  [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K] {h k p g b : K} (hs : 0 < h) (ht : 0 < k) (hh : h ^ 2 = 3)
+  (hk : k ^ 2 = 24 + 6 * h) (eqs : First.OneTwo.CornerValues h k p g b) :
+  (909 < 1000 * p ∧ 1000 * p < 910) ∧ (544 < 100000 * g ∧ 100000 * g < 545) ∧ 147 < 1000000 * b ∧ 1000000 * b < 148
+First.OneTwo.corner_margins.{u} {K : Type u} [Lean.Grind.Field K] [LE K] [LT K] [Std.LawfulOrderLT K]
+  [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K] {h k p g b : K} (hs : 0 < h) (ht : 0 < k) (hh : h ^ 2 = 3)
+  (hk : k ^ 2 = 24 + 6 * h) (eqs : First.OneTwo.CornerValues h k p g b) : 169 * b < 2 * p ^ 2 ∧ 13 * b < g
+First.OneTwo.corner_nonzero.{u} {K : Type u} [Lean.Grind.Field K] [LE K] [LT K] [Std.LawfulOrderLT K]
+  [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K] {h k p g b u v : K} (hs : 0 < h) (ht : 0 < k) (hh : h ^ 2 = 3)
+  (hk : k ^ 2 = 24 + 6 * h) (eqs : First.OneTwo.CornerValues h k p g b) (hu : 2 * (u - p) ^ 2 ≤ 169 * b)
+  (hv : g - v ≤ 13 * b) : u ≠ 0 ∧ 0 < v
+'_private.CornerBounds.0.First.OneTwo.sqrt_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.radical_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.corner_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.corner_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.corner_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LogObstruction.lean
+First.OneTwo.LogSeries.log_obstruction.{u} {K : Type u} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0]
+  {F : First.OneTwo.LogSeries.Series K} (hf : First.OneTwo.LogSeries.PolynomialRows F)
+  (hu : First.OneTwo.LogSeries.UnboundedLogs F) {b : First.OneTwo.LogSeries.Equation K}
+  (h : First.OneTwo.LogSeries.Annihilates b F) (j : Nat) : First.OneTwo.LogSeries.ZeroPoly (b j)
+First.OneTwo.LogSeries.triple_log_obstruction.{u} {K : Type u} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0]
+  {F : First.OneTwo.LogSeries.Series K} (hdeg : ∀ (n d : Nat), n < 3 * d → F n d = 0) {r : K} (hr : r ≠ 0)
+  (h₁ : F 3 1 ≠ 0) (hs : ∀ (m : Nat), F (3 * (m + 2)) (m + 2) = r * F (3 * (m + 1)) (m + 1))
+  {b : First.OneTwo.LogSeries.Equation K} (hne : ∃ j a, a ∈ b j ∧ a ≠ 0) : ¬First.OneTwo.LogSeries.Annihilates b F
+'First.OneTwo.LogSeries.quotient_length' depends on axioms: [propext]
+'First.OneTwo.LogSeries.quotient_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.LogSeries.quotient_recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.LogSeries.product_zero_right' does not depend on any axioms
+'First.OneTwo.LogSeries.cast_sub_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.LogSeries.zero_of_unbounded_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.LogSeries.applyPoly_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.LogSeries.applyPoly_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.LogSeries.action_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.LogSeries.indicial_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.LogSeries.indicial_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.LogSeries.zero_of_records' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.LogSeries.prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LogObstruction.0.First.OneTwo.LogSeries.first_index' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.LogObstruction.0.First.OneTwo.LogSeries.last_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.LogSeries.records_of_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.LogSeries.log_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.LogSeries.unbounded_of_geometric' depends on axioms: [propext, Quot.sound]
+'First.OneTwo.LogSeries.triple_log_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LeadingTerms.lean
+First.OneTwo.LogSeries.Leading.formula.{u, v} {K : Type u} [Lean.Grind.Field K] {X : Type v}
+  {F : First.OneTwo.LogSeries.Series K} {o e : X} {U V : X → K} {D : Nat → X → X → K} {c : K}
+  (h : First.OneTwo.LogSeries.Leading F o e U V D c) (m : Nat) (x y : X) :
+  D (m + 1) x y = (-c * V e) ^ m * (c * U x * V y)
+First.OneTwo.LogSeries.Leading.obstruction.{u, v} {K : Type u} [Lean.Grind.Field K] {X : Type v}
+  {F : First.OneTwo.LogSeries.Series K} {o e : X} {U V : X → K} {D : Nat → X → X → K} {c : K} [Lean.Grind.IsCharP K 0]
+  (h : First.OneTwo.LogSeries.Leading F o e U V D c) (hu : U o ≠ 0) (he : U e ≠ 0)
+  {b : First.OneTwo.LogSeries.Equation K} (hne : ∃ j a, a ∈ b j ∧ a ≠ 0) : ¬First.OneTwo.LogSeries.Annihilates b F
+First.OneTwo.LogSeries.corner_obstruction.{u, v} {K : Type u} [Lean.Grind.Field K] {X : Type v}
+  {F : First.OneTwo.LogSeries.Series K} {o e : X} {U V : X → K} {D : Nat → X → X → K} {c : K} [LE K] [LT K]
+  [Std.LawfulOrderLT K] [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K] [Lean.Grind.IsCharP K 0]
+  (lead : First.OneTwo.LogSeries.Leading F o e U V D c) {h k p g b E : K} (hs : 0 < h) (ht : 0 < k) (hh : h ^ 2 = 3)
+  (hk : k ^ 2 = 24 + 6 * h) (values : First.OneTwo.CornerValues h k p g b) (energy : E ^ 2 ≤ 169 * b * E)
+  (edge : 2 * (U o - p) ^ 2 ≤ E) (pairing : (g - U e) ^ 2 ≤ b * E) {eq : First.OneTwo.LogSeries.Equation K}
+  (hne : ∃ j a, a ∈ eq j ∧ a ≠ 0) : ¬First.OneTwo.LogSeries.Annihilates eq F
+'_private.LeadingTerms.0.First.OneTwo.LogSeries.nonzero_mul' does not depend on any axioms
+'First.OneTwo.LogSeries.Leading.detects_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.LogSeries.Leading.detects_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.LogSeries.Leading.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.LogSeries.Leading.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.LogSeries.Leading.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.LogSeries.energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.LogSeries.corner_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OriginEuler.lean
+First.OneTwo.OriginEuler.homogeneous {f : First.Seq} {r : Nat} (h : First.Lags.AtMost f r) :
+  ∃ p,
+    (∀ (j : Nat), First.Poly (p j)) ∧
+      First.OneTwo.OriginEuler.finite p r ∧ First.Often (p 0) ∧ ∀ (n : Nat), First.OneTwo.OriginEuler.coeff f n p = 0
+First.OneTwo.OriginEuler.euler_at_zero.{u} {K : Type u} [Lean.Grind.Field K] (ι : First.OneTwo.OriginEuler.Lift K)
+  {f : First.Seq} {r : Nat} (h : First.Lags.AtMost f r) :
+  ∃ b,
+    (∀ (j : Nat), r < j → b j = []) ∧
+      (∃ a, a ∈ b 0 ∧ a ≠ 0) ∧ First.OneTwo.LogSeries.Annihilates b (First.OneTwo.OriginEuler.ordinary ι f)
+First.OneTwo.OriginEuler.at_origin.{u} (K : Type u) [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0] (d : Nat) (hd : 0 < d)
+  (h : First.PRec (First.Sizes.totals (First.OneTwo.runsDouble d))) :
+  ∃ r b,
+    (∀ (j : Nat), r < j → b j = []) ∧
+      (∃ a, a ∈ b 0 ∧ a ≠ 0) ∧
+        First.OneTwo.LogSeries.Annihilates b
+          (First.OneTwo.OriginEuler.ordinary (First.OneTwo.OriginEuler.integers K)
+            (First.OneTwo.origin First.OneTwo.fresh))
+'First.OneTwo.OriginEuler.empty_coeff' depends on axioms: [propext]
+'First.OneTwo.OriginEuler.single_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.OriginEuler.add_coeff' depends on axioms: [propext, Quot.sound]
+'First.OneTwo.OriginEuler.as_past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.OriginEuler.vanish_poly' does not depend on any axioms
+'First.OneTwo.OriginEuler.vanish_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.OriginEuler.weight_coeff' depends on axioms: [propext, Quot.sound]
+'First.OneTwo.OriginEuler.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.OriginEuler.plus_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.OriginEuler.times_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.OriginEuler.mult_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.OriginEuler.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.OriginEuler.action_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.OriginEuler.euler_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.OriginEuler.family_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.OriginEuler.at_origin' depends on axioms: [propext, Classical.choice, Quot.sound]

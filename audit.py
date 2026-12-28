@@ -4,8 +4,8 @@ import re
 import sys
 
 module = sys.argv[2] if len(sys.argv) > 2 else 'FirstBoundary'
-if module not in ("FirstBoundary", "MultiBoundary", "UniformRuns", "Decisions", "FiniteLists", "TraceTest", "RunBlocks"):
-    raise SystemExit('Expected FirstBoundary, MultiBoundary, UniformRuns, Decisions, FiniteLists, TraceTest or RunBlocks')
+if module not in ("FirstBoundary", "MultiBoundary", "UniformRuns", "Decisions", "FiniteLists", "TraceTest", "RunBlocks", "SignedWalk", "Coercive", "Reflection", "CornerBounds", "LogObstruction", "LeadingTerms", "OriginEuler"):
+    raise SystemExit('Expected FirstBoundary, MultiBoundary, UniformRuns, Decisions, FiniteLists, TraceTest, RunBlocks, SignedWalk, Coercive, Reflection, CornerBounds, LogObstruction, LeadingTerms, OriginEuler')
 source = Path(module + '.lean').read_text()
 log = Path(sys.argv[1]).read_text()
 if any(x in log for x in ('sorryAx', 'warning:', 'error:', 'failed to ')):

@@ -1,5 +1,15 @@
 # Which run restrictions preserve polynomial recurrences?
 
+## What if every run has length one or two?
+
+[Proof guide and limits](OneTwo.md) · [Signed walks and scaling](SignedWalk.lean) · [Fourier bounds](Coercive.lean) · [Reflection](Reflection.lean) · [Corner inequalities](CornerBounds.lean) · [Formal log series](LogObstruction.lean) · [Equation at zero](OriginEuler.lean) · [Leading coefficients](LeadingTerms.lean) · [Verification](OneTwo-check.txt)
+
+A tableau with all runs of length one or two can be counted by a scalar walk with signed weights $1,0,-1$ repeating by step length. Lean proves that the walk has a unique formal solution. Its origin coefficient at step $3n$ is exactly the tableau count at width $n$.
+
+**Scaling applies to every triple of finite lists.** Multiply all permitted lengths by any positive integer $d$. The new counts are the old counts with $d-1$ zeros inserted between successive terms. Existence of a polynomial recurrence is unchanged, and the minimum order, when it exists, is multiplied by $d$. This reduces every common set $\{d,2d\}$ to $\{1,2\}$.
+
+**A separate formal theorem** over any characteristic-zero field shows that unbounded logarithmic degrees exclude every nontrivial formal local Euler equation. The library also verifies the two-wall algebra, scalar symbol estimates and a conditional criterion for obtaining unbounded logarithmic degrees. Applying the criterion to the tableau series requires analytic results outside this Lean development. **The Lean theorems leave nonrecurrence of this family unresolved.**
+
 ## What can be decided from three finite lists?
 
 [Proof guide](Finite-lists.md) · [Count algorithm and recurrence bounds](FiniteLists.lean) · [Block walks](RunBlocks.lean) · [Trace arithmetic](TraceTest.lean) · [Verification](Finite-check.txt) · [Exact checks](List-tests.txt)
@@ -115,7 +125,7 @@ Here `Periodic` means eventual periodicity, with positive period. `PRec` uses in
 
 ## Reproduce the verification
 
-Use stock Lean 4.36.0, pinned by [lean-toolchain](lean-toolchain), and Python 3.8 or later on macOS or Linux. The reference build uses the arm64 macOS release at commit `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`. All seven library files use only Lean's bundled Init and this repository. No mathlib dependency is needed. Run `lake build` for the standard package build. The commands below also check each theorem report and reproduce the numerical experiments.
+Use stock Lean 4.36.0, pinned by [lean-toolchain](lean-toolchain), and Python 3.8 or later on macOS or Linux. The reference build uses the arm64 macOS release at commit `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`. All fourteen library files use only Lean's bundled Init and this repository. No mathlib dependency is needed. Run `lake build` for the standard package build. The commands below also check each theorem report and reproduce the numerical experiments.
 
 ~~~sh
 set -e
@@ -128,6 +138,13 @@ LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/Decisions.olean Decisions.lean 
 LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/FiniteLists.olean FiniteLists.lean > build/lists.log 2>&1
 LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/RunBlocks.olean RunBlocks.lean > build/blocks.log 2>&1
 LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/TraceTest.olean TraceTest.lean > build/trace.log 2>&1
+LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/SignedWalk.olean SignedWalk.lean > build/SignedWalk.log 2>&1
+LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/Coercive.olean Coercive.lean > build/Coercive.log 2>&1
+LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/Reflection.olean Reflection.lean > build/Reflection.log 2>&1
+LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/CornerBounds.olean CornerBounds.lean > build/CornerBounds.log 2>&1
+LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/LogObstruction.olean LogObstruction.lean > build/LogObstruction.log 2>&1
+LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/LeadingTerms.olean LeadingTerms.lean > build/LeadingTerms.log 2>&1
+LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/OriginEuler.olean OriginEuler.lean > build/OriginEuler.log 2>&1
 python3 -B audit.py build/first.log
 python3 -B audit.py build/multi.log MultiBoundary
 python3 -B audit.py build/uniform.log UniformRuns
@@ -135,6 +152,13 @@ python3 -B audit.py build/decision.log Decisions
 python3 -B audit.py build/lists.log FiniteLists
 python3 -B audit.py build/blocks.log RunBlocks
 python3 -B audit.py build/trace.log TraceTest
+python3 -B audit.py build/SignedWalk.log SignedWalk
+python3 -B audit.py build/Coercive.log Coercive
+python3 -B audit.py build/Reflection.log Reflection
+python3 -B audit.py build/CornerBounds.log CornerBounds
+python3 -B audit.py build/LogObstruction.log LogObstruction
+python3 -B audit.py build/LeadingTerms.log LeadingTerms
+python3 -B audit.py build/OriginEuler.log OriginEuler
 LEAN_PATH="$PWD/build" lean -j1 -M 1350 ListExamples.lean > build/examples.txt
 cmp build/examples.txt List-examples.txt
 python3 -B check_lists.py > build/lists.txt
@@ -150,7 +174,7 @@ cmp build/support.txt Support-tests.txt
 shasum -a 256 -c SHA256SUMS
 ~~~
 
-[Lean-check.txt](Lean-check.txt), [Multi-check.txt](Multi-check.txt), [Uniform-check.txt](Uniform-check.txt) and [Decision-check.txt](Decision-check.txt) record 219, 175, 166 and 101 theorem reports respectively. [Finite-check.txt](Finite-check.txt) records 99, 59 and 13 more for the three new libraries, bringing the total to 832. The audit pairs every named theorem with its `#print axioms` output and permits only `propext`, `Classical.choice` and `Quot.sound`.
+[Lean-check.txt](Lean-check.txt), [Multi-check.txt](Multi-check.txt), [Uniform-check.txt](Uniform-check.txt) and [Decision-check.txt](Decision-check.txt) record 219, 175, 166 and 101 theorem reports respectively. [Finite-check.txt](Finite-check.txt) records 99, 59 and 13 more for the finite-list libraries. [OneTwo-check.txt](OneTwo-check.txt) records 142 further inspections for a total of 974. The audit pairs every named theorem with its `#print axioms` output and permits only `propext`, `Classical.choice` and `Quot.sound`.
 
 The finite-list tests cover all 32,768 triples of subsets of lengths one through five. The eight cases needing more than the initial computation through width 60 were checked separately through width 120. A certificate using additive closure confirms the tail in every feasible case. The program also checks 24,824 instances of the doubling inequality.
 
