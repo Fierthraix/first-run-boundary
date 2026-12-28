@@ -1,6 +1,6 @@
 name = "FirstBoundary"
-version = "1.5.0"
-defaultTargets = ["FirstBoundary", "MultiBoundary", "UniformRuns", "Decisions", "FiniteLists", "RunBlocks", "TraceTest", "SignedWalk", "Coercive", "Reflection", "CornerBounds", "LogObstruction", "LeadingTerms", "OriginEuler"]
+version = "1.6.0"
+defaultTargets = ["FirstBoundary", "MultiBoundary", "UniformRuns", "Decisions", "FiniteLists", "RunBlocks", "TraceTest", "SignedWalk", "Coercive", "Reflection", "CornerBounds", "LogObstruction", "LeadingTerms", "OriginEuler", "Subcritical", "JetProof", "CornerJet", "Endpoint"]
 
 [[lean_lib]]
 name = "FirstBoundary"
@@ -43,3 +43,15 @@ name = "LeadingTerms"
 
 [[lean_lib]]
 name = "OriginEuler"
+
+[[lean_lib]]
+name = "Subcritical"
+
+[[lean_lib]]
+name = "JetProof"
+
+[[lean_lib]]
+name = "CornerJet"
+
+[[lean_lib]]
+name = "Endpoint"

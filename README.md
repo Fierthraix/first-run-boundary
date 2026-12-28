@@ -1,5 +1,13 @@
 # Which run restrictions preserve polynomial recurrences?
 
+## How far does the series converge for lengths $d$ and $2d$?
+
+[Proof and scope](Subcritical.md) · [Convergence at the endpoint](Endpoint.lean) · [Inverse below it](Subcritical.lean) · [Origin calculation](JetProof.lean) · [Finite corner values](CornerJet.lean) · [Verification](Subcritical-check.txt)
+
+Let $a_j^{(d)}$ count three-row rectangular tableaux of width $j$ with each run of length $d$ or $2d$, where $d$ is a positive integer. Put $T=(\sqrt3-1)/2$. The series $\sum_j a_j^{(d)} x^j$ converges to a value at most 2 whenever $x\ge0$ and $x^d\le T^3$. The bound includes equality. For each error tolerance, one cutoff $N$ works for every such $d,x$ when widths below $dN$ are retained.
+
+The proof uses a feature of the corner. Only the top row can move first. That leaves room for the empty tableau even when the usual geometric bound diverges. Strictly below the endpoint, Lean also gives an explicit error estimate and a formula using an inverse operator under stated hypotheses. The critical expansion and nonrecurrence remain open in this formalization.
+
 ## What if every run has length one or two?
 
 [Proof guide and limits](OneTwo.md) · [Signed walks and scaling](SignedWalk.lean) · [Fourier bounds](Coercive.lean) · [Reflection](Reflection.lean) · [Corner inequalities](CornerBounds.lean) · [Formal log series](LogObstruction.lean) · [Equation at zero](OriginEuler.lean) · [Leading coefficients](LeadingTerms.lean) · [Verification](OneTwo-check.txt)
@@ -125,7 +133,7 @@ Here `Periodic` means eventual periodicity, with positive period. `PRec` uses in
 
 ## Reproduce the verification
 
-Use stock Lean 4.36.0, pinned by [lean-toolchain](lean-toolchain), and Python 3.8 or later on macOS or Linux. The reference build uses the arm64 macOS release at commit `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`. All fourteen library files use only Lean's bundled Init and this repository. No mathlib dependency is needed. Run `lake build` for the standard package build. The commands below also check each theorem report and reproduce the numerical experiments.
+Use stock Lean 4.36.0, pinned by [lean-toolchain](lean-toolchain), and Python 3.8 or later on macOS or Linux. The reference build uses the arm64 macOS release at commit `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`. All eighteen library files use only Lean's bundled Init and this repository. No mathlib dependency is needed. Run `lake build` for the standard package build. The commands below also check each theorem report and reproduce the numerical experiments.
 
 ~~~sh
 set -e
@@ -145,6 +153,10 @@ LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/CornerBounds.olean CornerBounds
 LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/LogObstruction.olean LogObstruction.lean > build/LogObstruction.log 2>&1
 LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/LeadingTerms.olean LeadingTerms.lean > build/LeadingTerms.log 2>&1
 LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/OriginEuler.olean OriginEuler.lean > build/OriginEuler.log 2>&1
+LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/Subcritical.olean Subcritical.lean > build/Subcritical.log 2>&1
+LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/JetProof.olean JetProof.lean > build/JetProof.log 2>&1
+LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/CornerJet.olean CornerJet.lean > build/CornerJet.log 2>&1
+LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/Endpoint.olean Endpoint.lean > build/Endpoint.log 2>&1
 python3 -B audit.py build/first.log
 python3 -B audit.py build/multi.log MultiBoundary
 python3 -B audit.py build/uniform.log UniformRuns
@@ -159,10 +171,16 @@ python3 -B audit.py build/CornerBounds.log CornerBounds
 python3 -B audit.py build/LogObstruction.log LogObstruction
 python3 -B audit.py build/LeadingTerms.log LeadingTerms
 python3 -B audit.py build/OriginEuler.log OriginEuler
+python3 -B audit.py build/Subcritical.log Subcritical
+python3 -B audit.py build/JetProof.log JetProof
+python3 -B audit.py build/CornerJet.log CornerJet
+python3 -B audit.py build/Endpoint.log Endpoint
 LEAN_PATH="$PWD/build" lean -j1 -M 1350 ListExamples.lean > build/examples.txt
 cmp build/examples.txt List-examples.txt
 python3 -B check_lists.py > build/lists.txt
 cmp build/lists.txt List-tests.txt
+python3 -B check_series.py
+python3 -B check_corner.py
 python3 -B check_small.py
 python3 -B check_rank.py
 python3 -B check_rank.py --json > build/ranks.json
@@ -174,7 +192,7 @@ cmp build/support.txt Support-tests.txt
 shasum -a 256 -c SHA256SUMS
 ~~~
 
-[Lean-check.txt](Lean-check.txt), [Multi-check.txt](Multi-check.txt), [Uniform-check.txt](Uniform-check.txt) and [Decision-check.txt](Decision-check.txt) record 219, 175, 166 and 101 theorem reports respectively. [Finite-check.txt](Finite-check.txt) records 99, 59 and 13 more for the finite-list libraries. [OneTwo-check.txt](OneTwo-check.txt) records 142 further inspections for a total of 974. The audit pairs every named theorem with its `#print axioms` output and permits only `propext`, `Classical.choice` and `Quot.sound`.
+[Lean-check.txt](Lean-check.txt), [Multi-check.txt](Multi-check.txt), [Uniform-check.txt](Uniform-check.txt) and [Decision-check.txt](Decision-check.txt) record 219, 175, 166 and 101 theorem reports respectively. [Finite-check.txt](Finite-check.txt) records 99, 59 and 13 more for the finite-list libraries. [OneTwo-check.txt](OneTwo-check.txt) records 142 further inspections through v1.5.0. [Subcritical-check.txt](Subcritical-check.txt) adds 252, bringing the total to 1,226. The audit pairs every named theorem with its `#print axioms` output and permits only `propext`, `Classical.choice` and `Quot.sound`.
 
 The finite-list tests cover all 32,768 triples of subsets of lengths one through five. The eight cases needing more than the initial computation through width 60 were checked separately through width 120. A certificate using additive closure confirms the tail in every feasible case. The program also checks 24,824 instances of the doubling inequality.
 
