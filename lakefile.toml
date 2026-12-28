@@ -1,6 +1,6 @@
 name = "FirstBoundary"
-version = "1.3.0"
-defaultTargets = ["FirstBoundary", "MultiBoundary", "UniformRuns", "Decisions"]
+version = "1.4.0"
+defaultTargets = ["FirstBoundary", "MultiBoundary", "UniformRuns", "Decisions", "FiniteLists", "RunBlocks", "TraceTest"]
 
 [[lean_lib]]
 name = "FirstBoundary"
@@ -13,3 +13,12 @@ name = "UniformRuns"
 
 [[lean_lib]]
 name = "Decisions"
+
+[[lean_lib]]
+name = "FiniteLists"
+
+[[lean_lib]]
+name = "RunBlocks"
+
+[[lean_lib]]
+name = "TraceTest"

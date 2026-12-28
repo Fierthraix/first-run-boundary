@@ -1,5 +1,19 @@
 # Which run restrictions preserve polynomial recurrences?
 
+## What can be decided from three finite lists?
+
+[Proof guide](Finite-lists.md) · [Count algorithm and recurrence bounds](FiniteLists.lean) · [Block walks](RunBlocks.lean) · [Trace arithmetic](TraceTest.lean) · [Verification](Finite-check.txt) · [Exact checks](List-tests.txt)
+
+Suppose each row has its own finite set of allowed run lengths. Ignore zero and duplicates. If at least one positive width works, set $D$ to the lcm of the three row gcds.
+
+* **Which widths work?** Exactly the multiples of $D$ except a computable finite list. `First.Sizes.schedule_correct` verifies the output at every width. `First.Sizes.DP.count_correct` verifies an array algorithm for the actual counts.
+* **How fast do counts grow?** They eventually exceed every fixed polynomial along these multiples. Adding any one feasible positive width at least doubles the count at any positive width.
+* **How short can a recurrence be?** Sampling only the multiples of $D$ preserves P-recursiveness and divides the minimum order by $D$. For the original counts the minimum, if finite, is at least $D$. A nonzero polynomial right side requires span at least $2D-1$.
+
+For the lists $\{4,8\},\{3,9\},\{5,10\}$ these lower bounds are 60 and 119. [Lean evaluations](ListExamples.lean) and independent Python checks agree on [15,311,118,770,430 tableaux at width 60](List-examples.txt).
+
+The block decomposition supplies an exact walk model and injective comparisons at fixed interior endpoints. The trace file proves separate arithmetic facts. **Deciding P-recursiveness of the sampled counts for general finite lists remains open in this work.** No result about P-recursiveness is inferred from the trace tests.
+
 ## What can a finite test decide?
 
 [Proof and scope](Decisions.md) · [Lean source](Decisions.lean) · [Verification](Decision-check.txt) · [Exact tests](Support-tests.txt)
@@ -101,7 +115,7 @@ Here `Periodic` means eventual periodicity, with positive period. `PRec` uses in
 
 ## Reproduce the verification
 
-Use stock Lean 4.36.0, pinned by [lean-toolchain](lean-toolchain), and Python 3.8 or later on macOS or Linux. The reference build uses the arm64 macOS release at commit `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`. All four files use only Lean's bundled Init and this repository. No mathlib dependency is needed. Run `lake build` for the standard package build. The commands below also check each theorem report and reproduce the numerical experiments.
+Use stock Lean 4.36.0, pinned by [lean-toolchain](lean-toolchain), and Python 3.8 or later on macOS or Linux. The reference build uses the arm64 macOS release at commit `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`. All seven library files use only Lean's bundled Init and this repository. No mathlib dependency is needed. Run `lake build` for the standard package build. The commands below also check each theorem report and reproduce the numerical experiments.
 
 ~~~sh
 set -e
@@ -111,10 +125,20 @@ lean -j1 -M 1350 -o build/FirstBoundary.olean FirstBoundary.lean > build/first.l
 LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/MultiBoundary.olean MultiBoundary.lean > build/multi.log 2>&1
 LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/UniformRuns.olean UniformRuns.lean > build/uniform.log 2>&1
 LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/Decisions.olean Decisions.lean > build/decision.log 2>&1
+LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/FiniteLists.olean FiniteLists.lean > build/lists.log 2>&1
+LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/RunBlocks.olean RunBlocks.lean > build/blocks.log 2>&1
+LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/TraceTest.olean TraceTest.lean > build/trace.log 2>&1
 python3 -B audit.py build/first.log
 python3 -B audit.py build/multi.log MultiBoundary
 python3 -B audit.py build/uniform.log UniformRuns
 python3 -B audit.py build/decision.log Decisions
+python3 -B audit.py build/lists.log FiniteLists
+python3 -B audit.py build/blocks.log RunBlocks
+python3 -B audit.py build/trace.log TraceTest
+LEAN_PATH="$PWD/build" lean -j1 -M 1350 ListExamples.lean > build/examples.txt
+cmp build/examples.txt List-examples.txt
+python3 -B check_lists.py > build/lists.txt
+cmp build/lists.txt List-tests.txt
 python3 -B check_small.py
 python3 -B check_rank.py
 python3 -B check_rank.py --json > build/ranks.json
@@ -126,7 +150,9 @@ cmp build/support.txt Support-tests.txt
 shasum -a 256 -c SHA256SUMS
 ~~~
 
-[Lean-check.txt](Lean-check.txt), [Multi-check.txt](Multi-check.txt), [Uniform-check.txt](Uniform-check.txt) and [Decision-check.txt](Decision-check.txt) record 219, 175, 166 and 101 theorem reports respectively, 661 in total. The audit pairs every named theorem with its `#print axioms` output and permits only `propext`, `Classical.choice` and `Quot.sound`.
+[Lean-check.txt](Lean-check.txt), [Multi-check.txt](Multi-check.txt), [Uniform-check.txt](Uniform-check.txt) and [Decision-check.txt](Decision-check.txt) record 219, 175, 166 and 101 theorem reports respectively. [Finite-check.txt](Finite-check.txt) records 99, 59 and 13 more for the three new libraries, bringing the total to 832. The audit pairs every named theorem with its `#print axioms` output and permits only `propext`, `Classical.choice` and `Quot.sound`.
+
+The finite-list tests cover all 32,768 triples of subsets of lengths one through five. The eight cases needing more than the initial computation through width 60 were checked separately through width 120. A certificate using additive closure confirms the tail in every feasible case. The program also checks 24,824 instances of the doubling inequality.
 
 The independent Python checks enumerate increasing row fillings through width five, compare all first-run counts through width 32, check 37 masks and test the transform identities through degree 32. They also verify [finite rank certificates](Rank-certificates.json) for eleven run restrictions at six degrees. Lean uses no numerical tests as premises. The explicit two-sided inverse in Python is an additional finite check. The first-run Lean argument uses injectivity and operator identities instead.
 

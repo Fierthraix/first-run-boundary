@@ -1,0 +1,329 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Stock Lean release, bundled Init and this project. No mathlib dependency.
+f02e3d0deea404cb2456d21942df525778edf9b6741633c85f2c24612f6ed865  FirstBoundary.lean
+1bf96c2cc36e60a7df42d0274ff5f90e0dda0069da3f8e3b3b350d08419162ea  MultiBoundary.lean
+ae21f1c36c48623d469c85842f9f9d32f222e889f87dcbeeee4d13291ac4557f  UniformRuns.lean
+71867e5f549836740864d0ec54938871e3731bf28be83bf9431a3783286085f1  Decisions.lean
+0e3a4de5c9c082967c1b1d769ceca2ca83bedded74f40e6d55484269d7468180  FiniteLists.lean
+e55fcd6e62c62eee2fb54a933d31fcda543f67d3232050caee476ef1b532359f  RunBlocks.lean
+606127ea4ad03701ef148e343dc04bd5afe2426c1a929df678c01031cff39213  TraceTest.lean
+
+FiniteLists.lean
+First.Sizes.lift_lists {u : First.Row → Nat → Bool} {n m : Nat} (hn : 0 < n) (h : First.Sizes.admits u n)
+  {t b z : List Nat} (ht : ∀ (i : Nat), i ∈ t → 0 < i ∧ u First.Row.top i = true)
+  (hb : ∀ (i : Nat), i ∈ b → 0 < i ∧ u First.Row.middle i = true)
+  (hz : ∀ (i : Nat), i ∈ z → 0 < i ∧ u First.Row.bottom i = true) (st : t.sum = m) (sb : b.sum = m) (sz : z.sum = m) :
+  First.Sizes.admits u ((t.length + 2 * b.length + z.length) * n + m)
+First.Sizes.lift_linear {u : First.Row → Nat → Bool} {n m : Nat} (hn : 0 < n) (h : First.Sizes.admits u n)
+  (hs : ∀ (r : First.Row), ∃ l, l.sum = m ∧ ∀ (i : Nat), i ∈ l → 0 < i ∧ u r i = true) :
+  First.Sizes.admits u ((4 * n + 1) * m)
+First.Lags.prec_iff {f : First.Seq} : First.PRec f ↔ ∃ r, First.Lags.AtMost f r
+First.Lags.exact_bound {d : Nat} {f : First.Seq} (hd : 0 < d) (hf : First.Lags.Sparse d f) (r : Nat) :
+  First.Lags.AtMost f r ↔ First.Lags.AtMost (First.Lags.sample d f) (r / d)
+First.Lags.minimal_sample {d : Nat} {f : First.Seq} (hd : 0 < d) (hf : First.Lags.Sparse d f) (r : Nat) :
+  First.Lags.Minimal f r ↔ ∃ s, r = d * s ∧ First.Lags.Minimal (First.Lags.sample d f) s
+First.Sizes.period_exact {d : First.Sizes.Data} (h : First.Sizes.feasible d = true) :
+  First.Sizes.EndsAt (First.Sizes.admits (First.Sizes.allowed d)) (First.Sizes.period d)
+First.Sizes.period_minimal {d : First.Sizes.Data} (h : First.Sizes.feasible d = true) (p : Nat) :
+  (∃ N, ∀ (n : Nat), N ≤ n → (0 < First.Sizes.totals d (n + p) ↔ 0 < First.Sizes.totals d n)) ↔ First.Sizes.period d ∣ p
+First.Sizes.DP.count_correct (d : First.Sizes.Data) (n : Nat) : ↑(First.Sizes.DP.count d n) = First.Sizes.totals d n
+First.Sizes.cutoff_iff {d : First.Sizes.Data} (h : First.Sizes.feasible d = true) (m : Nat) :
+  First.Sizes.cutoff d ≤ m ↔ ∀ (k : Nat), m ≤ k → 0 < First.Sizes.totals d (First.Sizes.period d * k)
+First.Sizes.schedule_correct (d : First.Sizes.Data) (n : Nat) :
+  (First.Sizes.schedule d).accepts n = true ↔ 0 < First.Sizes.totals d n
+First.Sizes.double_count {u : First.Row → Nat → Bool} {n m : Nat} (hn : 0 < n) (h : First.Sizes.admits u n)
+  (hm : 0 < m) : 2 * First.Gap.byLabels (First.Gap.eachRow u) m ≤ First.Gap.byLabels (First.Gap.eachRow u) (n + m)
+First.Sizes.exponential {u : First.Row → Nat → Bool} {n : Nat} (hn : 0 < n) (h : First.Sizes.admits u n) (k : Nat) :
+  2 ^ k ≤ First.Gap.byLabels (First.Gap.eachRow u) ((k + 1) * n)
+First.Sizes.above_polynomial {d : First.Sizes.Data} (h : First.Sizes.feasible d = true) (C j : Nat) :
+  ∃ M, ∀ (m : Nat), M ≤ m → (↑(C * (m + 1) ^ j) < First.Sizes.totals d m ↔ First.Sizes.period d ∣ m)
+First.Sizes.polynomial_iff (d : First.Sizes.Data) :
+  (∃ C j N, ∀ (m : Nat), N ≤ m → First.Sizes.totals d m ≤ ↑(C * (m + 1) ^ j)) ↔ First.Sizes.feasible d = false
+First.Sizes.order_zero (d : First.Sizes.Data) :
+  First.Lags.AtMost (First.Sizes.totals d) 0 ↔ First.Sizes.feasible d = false
+First.Sizes.order_test (d : First.Sizes.Data) (r : Nat) :
+  First.Lags.AtMost (First.Sizes.totals d) r ↔
+    First.Sizes.feasible d = false ∨
+      First.Sizes.feasible d = true ∧
+        First.Lags.AtMost (First.Lags.sample (First.Sizes.period d) (First.Sizes.totals d)) (r / First.Sizes.period d)
+First.Sizes.least_order {d : First.Sizes.Data} (h : First.Sizes.feasible d = true) (r : Nat) :
+  First.Lags.Minimal (First.Sizes.totals d) r ↔
+    ∃ s,
+      0 < s ∧
+        r = First.Sizes.period d * s ∧
+          First.Lags.Minimal (First.Lags.sample (First.Sizes.period d) (First.Sizes.totals d)) s
+First.Sizes.finite_reduction (d : First.Sizes.Data) :
+  First.PRec (First.Sizes.totals d) ↔
+    First.Sizes.feasible d = false ∨ First.PRec (First.Lags.sample (First.Sizes.period d) (First.Sizes.totals d))
+First.Sizes.wide_order (r : Nat) (hr : r < 60) : ¬First.Lags.AtMost (First.Sizes.totals First.Sizes.wide) r
+First.Sizes.wide_pos : ∃ N, ∀ (k : Nat), N ≤ k → 0 < First.Sizes.totals First.Sizes.wide (60 * k)
+First.Sizes.forcing_bound {d : First.Sizes.Data} (h : First.Sizes.feasible d = true) {q : First.Seq} (hq : First.Poly q)
+  (ho : First.Often q) {r : Nat} (hw : First.Lags.Forced (First.Sizes.totals d) r q) : 2 * First.Sizes.period d ≤ r + 1
+First.Sizes.homogeneous_below {d : First.Sizes.Data} (h : First.Sizes.feasible d = true) {q : First.Seq}
+  (hq : First.Poly q) {r : Nat} (hr : r + 1 < 2 * First.Sizes.period d)
+  (hw : First.Lags.Forced (First.Sizes.totals d) r q) (n : Nat) : q n = 0
+First.Sizes.wide_forcing {r : Nat} (hr : r < 119) {q : First.Seq} (hq : First.Poly q)
+  (hw : First.Lags.Forced (First.Sizes.totals First.Sizes.wide) r q) (n : Nat) : q n = 0
+'_private.FiniteLists.0.First.Sizes.fold_gcd_iff' depends on axioms: [propext, Quot.sound]
+'First.Sizes.rowGcd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.rowSum_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.rowSum_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.sums_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.sums_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Padding.empty' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Padding.glue_run' depends on axioms: [propext]
+'First.Sizes.Padding.glue' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Padding.glue_segments' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Padding.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Padding.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Padding.insertion_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Padding.insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Padding.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Padding.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Padding.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Padding.at_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Padding.top_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Padding.bot_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Padding.mid_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Padding.tops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Padding.bots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Padding.mids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.lift_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.lift_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FiniteLists.0.First.Sizes.parts_le' depends on axioms: [propext, Quot.sound]
+'First.Sizes.lift_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Lags.Window.mono' does not depend on any axioms
+'First.Lags.Window.past' does not depend on any axioms
+'First.Lags.finite_window' depends on axioms: [propext, Quot.sound]
+'First.Lags.AtMost.mono' does not depend on any axioms
+'First.Lags.prec_iff' depends on axioms: [propext, Quot.sound]
+'First.Lags.minimal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Lags.Window.small' depends on axioms: [propext, Quot.sound]
+'First.Lags.zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Lags.poly_sample' does not depend on any axioms
+'First.Lags.often_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Lags.down_window' depends on axioms: [propext, Quot.sound]
+'First.Lags.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Lags.clear' depends on axioms: [propext, Quot.sound]
+'First.Lags.Window.scale' depends on axioms: [propext, Quot.sound]
+'First.Lags.up_window' depends on axioms: [propext, Quot.sound]
+'First.Lags.up' depends on axioms: [propext, Quot.sound]
+'First.Lags.exact_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Lags.prec_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Lags.minimal_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.row_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.period_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.period_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.order_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.order_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.below_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.least_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.finite_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.period_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.finite_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.period_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.DP.branch_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.DP.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.DP.saved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.DP.store_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.DP.blank_read' depends on axioms: [propext, Quot.sound]
+'First.Sizes.DP.add_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.DP.layer_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.DP.count_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.two_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.bound_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.trim_iff' depends on axioms: [propext, Quot.sound]
+'First.Sizes.cutoff_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.gaps_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.schedule_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Growth.mem_counted' depends on axioms: [propext]
+'First.Sizes.Growth.cut_unique' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Growth.decode' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Growth.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Growth.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Growth.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Growth.double_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.double_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.double_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Growth.dominate' depends on axioms: [propext]
+'First.Sizes.Growth.decompose' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Growth.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.above_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.polynomial_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.bounded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.wide_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.wide_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Lags.poly_bound' depends on axioms: [propext, Quot.sound]
+'First.Lags.single_lag' depends on axioms: [propext, Quot.sound]
+'First.Lags.row_factor' depends on axioms: [propext, Quot.sound]
+'First.Lags.window_factor' depends on axioms: [propext, Quot.sound]
+'First.Sizes.forcing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.homogeneous_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.wide_forcing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified all 99 axiom reports.
+
+RunBlocks.lean
+First.Sizes.Walk.expansion_iff {u : First.Row → Nat → Bool} {n : Nat} {w : First.Word} (hn : 0 < n) :
+  w ∈ First.tableaux n ∧ First.Gap.eachRow u (First.Gap.blocks w) = true ↔
+    ∃ p,
+      First.Sizes.Walk.Fits u n p ∧
+        p.word = w ∧ ∀ (q : First.Sizes.Walk.Plan), First.Sizes.Walk.Fits u n q → q.word = w → q = p
+First.Sizes.Walk.path_expansion {u : First.Row → Nat → Bool} {n : Nat} {w : First.Word} (hn : 0 < n) :
+  w ∈ First.tableaux n ∧ First.Gap.eachRow u (First.Gap.blocks w) = true ↔
+    ∃ p,
+      First.Sizes.Walk.Plan.Valid u p ∧
+        First.Sizes.Walk.load p.steps = n ∧ First.Sizes.Walk.Path (↑p.initial) 0 0 0 p.steps ∧ p.word = w
+First.Sizes.Walk.finite_margin {d : First.Sizes.Data} {x y a b : Int} {l : List First.Sizes.Walk.Step}
+  (h : First.Sizes.Walk.Cone x y a b l)
+  (hl : ∀ (s : First.Sizes.Walk.Step), s ∈ l → First.Sizes.Walk.Step.Valid (First.Sizes.allowed d) s) :
+  First.Sizes.Walk.Path (x + ↑(First.Sizes.hi d First.Row.middle)) y (a + ↑(First.Sizes.hi d First.Row.middle)) b l
+First.Sizes.Walk.upper {d : First.Sizes.Data} {n : Nat} {w : First.Word} (hn : 0 < n) (hw : w ∈ First.tableaux n)
+  (hu : First.Gap.eachRow (First.Sizes.allowed d) (First.Gap.blocks w) = true) :
+  ∃ t l,
+    0 < t ∧
+      First.Sizes.allowed d First.Row.top t = true ∧
+        First.Sizes.Walk.Legal d l ∧
+          { initial := t, steps := l }.word = w ∧
+            First.Sizes.Walk.load l = n ∧
+              l.length ≤ n ∧
+                n ≤ l.length * First.Sizes.hi d First.Row.middle ∧
+                  ∀ (i j : Int), 0 ≤ i → 0 ≤ j → First.Sizes.Walk.Cone (↑t + i) j i j l
+First.Sizes.Walk.deep_bridge {d : First.Sizes.Data} (h : First.Sizes.feasible d = true) (K : Nat) :
+  ∃ b, ↑K ≤ b.startX ∧ ↑K ≤ b.startY ∧ ↑K ≤ b.endX ∧ ↑K ≤ b.endY
+First.Sizes.Walk.Bridge.lower {d : First.Sizes.Data} (b : First.Sizes.Walk.Bridge d) {l : List First.Sizes.Walk.Step}
+  (h : b.accepts l) :
+  (b.plan l).word ∈ First.tableaux (b.extra + First.Sizes.Walk.load l) ∧
+    First.Gap.eachRow (First.Sizes.allowed d) (First.Gap.blocks (b.plan l).word) = true ∧
+      b.extra + l.length ≤ b.extra + First.Sizes.Walk.load l ∧
+        b.extra + First.Sizes.Walk.load l ≤ b.extra + l.length * First.Sizes.hi d First.Row.middle
+First.Sizes.Walk.Bridge.recover_steps {d : First.Sizes.Data} (b : First.Sizes.Walk.Bridge d)
+  {l r : List First.Sizes.Walk.Step} (h : b.accepts l) (g : b.accepts r) (he : (b.plan l).word = (b.plan r).word) :
+  l = r
+First.Sizes.Walk.telescope {x y a b : Int} {l : List First.Sizes.Walk.Step} (h : First.Sizes.Walk.Cone x y a b l) :
+  a = x + First.Sizes.Walk.totalX l ∧ b = y + First.Sizes.Walk.totalY l
+First.Sizes.Walk.Span.axes {d : First.Sizes.Data} {a b c : Nat} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
+  (ht : First.Sizes.allowed d First.Row.top a = true) (hm : First.Sizes.allowed d First.Row.middle b = true)
+  (hz : First.Sizes.allowed d First.Row.bottom c = true) : First.Sizes.Walk.Span d (↑a) 0 ∧ First.Sizes.Walk.Span d 0 ↑c
+First.Sizes.Walk.lattice_bridge {d : First.Sizes.Data} (h : First.Sizes.feasible d = true) (K : Nat) :
+  ∃ bridge x y a b,
+    ↑K ≤ x ∧
+      ↑K ≤ y ∧
+        ↑K ≤ a ∧
+          ↑K ≤ b ∧
+            First.Sizes.Walk.Span d x y ∧
+              First.Sizes.Walk.Span d a b ∧
+                ∀ (l : List First.Sizes.Walk.Step),
+                  First.Sizes.Walk.Legal d l → First.Sizes.Walk.Cone x y a b l → bridge.accepts l
+First.Sizes.Walk.lattice_upper {d : First.Sizes.Data} (h : First.Sizes.feasible d = true) (K : Nat) :
+  ∃ i j,
+    ↑K ≤ i ∧
+      ↑K ≤ j ∧
+        First.Sizes.Walk.Span d i j ∧
+          ∀ (n : Nat) (w : First.Word),
+            0 < n →
+              w ∈ First.tableaux n →
+                First.Gap.eachRow (First.Sizes.allowed d) (First.Gap.blocks w) = true →
+                  ∃ t l,
+                    0 < t ∧
+                      First.Sizes.allowed d First.Row.top t = true ∧
+                        First.Sizes.Walk.Legal d l ∧
+                          { initial := t, steps := l }.word = w ∧
+                            First.Sizes.Walk.load l = n ∧
+                              l.length ≤ n ∧
+                                n ≤ l.length * First.Sizes.hi d First.Row.middle ∧
+                                  First.Sizes.Walk.Span d (↑t + i) j ∧ First.Sizes.Walk.Cone (↑t + i) j i j l
+'First.Sizes.Walk.split' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Walk.split_unique' depends on axioms: [propext]
+'First.Sizes.Walk.parts_inj' depends on axioms: [propext]
+'First.Sizes.Walk.canonical' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Walk.separate_cons' does not depend on any axioms
+'First.Sizes.Walk.separate_outer' depends on axioms: [propext]
+'First.Sizes.Walk.legal_parts' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Walk.legal_plan' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Walk.recover' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Walk.injective' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Walk.separate_middle' depends on axioms: [propext]
+'First.Sizes.Walk.parse_parts' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Walk.parse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.accepted' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Walk.walk_append' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Walk.outer_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.mid_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.no_middle' depends on axioms: [propext, Quot.sound]
+'First.Sizes.Walk.step_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.route_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.tableau_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.expansion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.path_nonneg' depends on axioms: [propext]
+'First.Sizes.Walk.path_cone' depends on axioms: [propext]
+'First.Sizes.Walk.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.finite_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.route_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.fits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.path_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.legal_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.load_append' depends on axioms: [propext]
+'First.Sizes.Walk.load_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.path_append' does not depend on any axioms
+'First.Sizes.Walk.cone_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.Bridge.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.Bridge.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.Bridge.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.Bridge.recover_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.Doors.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.Doors.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.Doors.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.Doors.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.Doors.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.Doors.exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.deep_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.path_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.Span.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.Span.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.Span.startpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.Span.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.Span.axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.Span.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.Span.vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.Span.multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.Span.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.lattice_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Sizes.Walk.lattice_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified all 59 axiom reports.
+
+TraceTest.lean
+First.Angle.integral {x y : Int} (hy : 0 < y) (h : First.Angle.Trace x y) : y ∣ x
+First.Angle.trace_iff {x y : Int} (hy : 0 < y) : First.Angle.Trace x y ↔ y ∣ x
+First.Angle.test_iff {N D : Int} (hd : 0 < D) : First.Angle.test N D = true ↔ First.Angle.Trace (4 * N - 2 * D) D
+First.Angle.edge_test {b c : Int} (hb : 0 < b) (hc : b < c) :
+  First.Angle.test (b * b) (2 * (4 * c * c - 3 * b * c + b * b)) = false
+First.Angle.symmetric {a b : Int} (hb : 0 < b) (hl : b ≤ a) (hh : a < 2 * b) :
+  4 * b * b - 3 * a * b + a * a ∣ 2 * (4 * b * b - 3 * a * b) ↔ a = b ∨ 3 * a = 4 * b
+First.Angle.symmetric_trace {a b : Int} (hb : 0 < b) (hl : b ≤ a) (hh : a < 2 * b) :
+  First.Angle.Trace (2 * (4 * b * b - 3 * a * b)) (4 * b * b - 3 * a * b + a * a) ↔ a = b ∨ 3 * a = 4 * b
+First.Angle.exceptional :
+  (First.Angle.fraction 45 40 72).fst = 0 ∧
+    First.Angle.singletonTest 45 40 72 = true ∧
+      First.Angle.singletonTest 521645 374255 747992 = true ∧
+        0 < (First.Angle.fraction 521645 374255 747992).snd ∧
+          4 * (First.Angle.fraction 521645 374255 747992).fst = (First.Angle.fraction 521645 374255 747992).snd ∧
+            First.Angle.singletonTest 3 2 3 = false ∧ First.Angle.singletonTest 1 1 2 = false
+'First.Angle.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Angle.trace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Angle.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Angle.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Angle.edge_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Angle.symmetric_den_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.TraceTest.0.First.Angle.three_square' depends on axioms: [propext, Quot.sound]
+'First.Angle.symmetric_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Angle.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Angle.symmetric_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Angle.denominator' depends on axioms: [propext, Quot.sound]
+'First.Angle.singleton_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.Angle.exceptional' depends on axioms: [propext]
+Verified all 13 axiom reports.

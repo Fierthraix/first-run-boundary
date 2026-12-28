@@ -1,0 +1,11 @@
+Support grid 32768 triples of subsets of 1..5 through width 60
+Feasible 26877 infeasible 5891
+Exact tail certified by observed consecutive successes 26877
+Required separate reachability checks past the grid 8 through width 120
+Feasible but no positive witness in the original grid 0
+Largest missing multiple among certified cases (width, lists, period) (55, ((5,), (1, 2), (3, 5)), 5)
+Doubling comparisons through width 18 over 343 triples 24824
+((2, 3), (2, 3), (2, 3)) period 1 positive widths and counts [(2, 1), (3, 1), (4, 2), (5, 8), (6, 13), (7, 64), (8, 168), (9, 655), (10, 2436)]
+((2,), (1, 3), (2,)) period 2 positive widths and counts [(6, 4), (8, 34), (10, 308), (12, 3326), (14, 38594), (16, 474034), (18, 6112912)]
+((4, 8), (3, 9), (5, 10)) period 60 positive widths and counts [(60, 15311118770430)]
+These finite checks are independent of the Lean proofs.

@@ -4,11 +4,11 @@ title: "Generating P-recursive run restrictions in three-row standard tableaux"
 authors:
   - name: "Fierthraix"
     website: "https://github.com/Fierthraix"
-version: "1.3.0"
-date-released: 2026-12-26
+version: "1.4.0"
+date-released: 2026-12-28
 license: MIT
 repository-code: "https://github.com/Fierthraix/first-run-boundary"
-url: "https://github.com/Fierthraix/first-run-boundary/releases/tag/v1.3.0"
+url: "https://github.com/Fierthraix/first-run-boundary/releases/tag/v1.4.0"
 keywords:
   - algebraic combinatorics
   - standard Young tableaux
