@@ -1,12 +1,22 @@
 # Which run restrictions preserve polynomial recurrences?
 
+## How large can the response be at the corner?
+
+[Proof and open steps](Lattice.md) · [Green estimates and criterion](GreenEstimate.lean) · [Corner bounds](CornerResponse.lean) · [Verification](Lattice-check.txt)
+
+**Version 1.8.0 proves two uniform bounds for the actual walk.** Put $T=(\sqrt3-1)/2$, let $y=T-t>0$, and weight each array entry by $(1+i)(1+j)$. For small $y$ the reflected Green pairing is bounded by 52 times the product of the two weighted norms. This holds for every pair of rapidly decreasing arrays. The same pairing evaluated at two copies of the origin vector equals the tableau generating function. Two quantities needed to show the corner contribution survives are bounded below by $1/2$ and $1/1000$.
+
+**Nonrecurrence for the common pair $d,2d$ remains unresolved here.** The theorem `First.OneTwo.Lattice.Point.Model.budget_test` reduces it to an approximation at every order and bijectivity of one constant operator. The theorem `First.OneTwo.Lattice.Point.Model.test` replaces bijectivity with sufficient inequalities and off-diagonal decay. Neither theorem assumes an inverse for the walk at the critical parameter. The [exact finite experiment](check_endpoint.py) also shows how truncating the wave at side three can reverse a sign.
+
+[Quadrant space](QuadrantSpace.lean) · [Test arrays](RapidArrays.lean) · [Alternative column test](ColumnTest.lean) · [Weighted inversion](WeightedInverse.lean) · [Matrix estimates](MatrixDecay.lean)
+
 ## What would rule out every recurrence for lengths $d$ and $2d$?
 
 [Proof and remaining work](Transfer.md) · [Scalar theorem](LogTransfer.lean) · [Infinite corner sums](CornerSums.lean) · [Operator division](Inversion.lean) · [Walk theorem](WalkTest.lean) · [Verification](Transfer-check.txt)
 
 **The nonrecurrence problem for this pair remains open in this library.** Version 1.7.0 proves a sufficient condition. If the ordinary generating function in the label variable has an expansion at the positive endpoint with unbounded powers of the logarithm, every eventual polynomial recurrence fails. The theorem covers every positive integer $d$, every starting index and coefficients in any field of characteristic zero. The argument uses positivity and two short secants to control the moments without differentiating the error term.
 
-Lean also proves the two infinite sums for the explicit corner arrays. `First.OneTwo.Transfer.Walk.test` derives the sufficient expansion from separate estimates for two operators. Constructing those operators for this walk and identifying their endpoint columns are the main missing steps.
+Lean also proves the two infinite sums for the explicit corner arrays. `First.OneTwo.Transfer.Walk.test` derives the sufficient expansion from separate estimates for two operators. The newer [local criterion](Lattice.md) removes several of those hypotheses.
 
 ## How far does the series converge for lengths $d$ and $2d$?
 
@@ -141,7 +151,7 @@ Here `Periodic` means eventual periodicity, with positive period. `PRec` uses in
 
 ## Reproduce the verification
 
-Use stock Lean 4.36.0, pinned by [lean-toolchain](lean-toolchain), and Python 3.8 or later on macOS or Linux. The reference build uses the arm64 macOS release at commit `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`. All twenty-five library files use only Lean's bundled Init and this repository. No mathlib dependency is needed. Run `lake build` for the standard package build. The commands below also check each theorem report and reproduce the numerical experiments.
+Use stock Lean 4.36.0, pinned by [lean-toolchain](lean-toolchain), and Python 3.9 or later on macOS or Linux. The reference build uses the arm64 macOS release at commit `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`. All thirty-two library files use only Lean's bundled Init and this repository. No mathlib dependency is needed. Run `lake build` for the standard package build. The commands below also check each theorem report and reproduce the numerical experiments.
 
 ~~~sh
 set -e
@@ -172,6 +182,13 @@ LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/CornerSums.olean CornerSums.lea
 LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/EndpointTest.olean EndpointTest.lean > build/EndpointTest.log 2>&1
 LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/Inversion.olean Inversion.lean > build/Inversion.log 2>&1
 LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/WalkTest.olean WalkTest.lean > build/WalkTest.log 2>&1
+LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/QuadrantSpace.olean QuadrantSpace.lean > build/QuadrantSpace.log 2>&1
+LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/RapidArrays.olean RapidArrays.lean > build/RapidArrays.log 2>&1
+LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/CornerResponse.olean CornerResponse.lean > build/CornerResponse.log 2>&1
+LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/ColumnTest.olean ColumnTest.lean > build/ColumnTest.log 2>&1
+LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/WeightedInverse.olean WeightedInverse.lean > build/WeightedInverse.log 2>&1
+LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/MatrixDecay.olean MatrixDecay.lean > build/MatrixDecay.log 2>&1
+LEAN_PATH="$PWD/build" lean -j1 -M 1350 -o build/GreenEstimate.olean GreenEstimate.lean > build/GreenEstimate.log 2>&1
 python3 -B audit.py build/first.log
 python3 -B audit.py build/multi.log MultiBoundary
 python3 -B audit.py build/uniform.log UniformRuns
@@ -197,6 +214,13 @@ python3 -B audit.py build/CornerSums.log CornerSums
 python3 -B audit.py build/EndpointTest.log EndpointTest
 python3 -B audit.py build/Inversion.log Inversion
 python3 -B audit.py build/WalkTest.log WalkTest
+python3 -B audit.py build/QuadrantSpace.log QuadrantSpace
+python3 -B audit.py build/RapidArrays.log RapidArrays
+python3 -B audit.py build/CornerResponse.log CornerResponse
+python3 -B audit.py build/ColumnTest.log ColumnTest
+python3 -B audit.py build/WeightedInverse.log WeightedInverse
+python3 -B audit.py build/MatrixDecay.log MatrixDecay
+python3 -B audit.py build/GreenEstimate.log GreenEstimate
 LEAN_PATH="$PWD/build" lean -j1 -M 1350 ListExamples.lean > build/examples.txt
 cmp build/examples.txt List-examples.txt
 python3 -B check_lists.py > build/lists.txt
@@ -204,6 +228,7 @@ cmp build/lists.txt List-tests.txt
 python3 -B check_series.py
 python3 -B check_corner.py
 python3 -B check_transfer.py
+python3 -B check_endpoint.py
 python3 -B check_small.py
 python3 -B check_rank.py
 python3 -B check_rank.py --json > build/ranks.json
@@ -215,7 +240,7 @@ cmp build/support.txt Support-tests.txt
 shasum -a 256 -c SHA256SUMS
 ~~~
 
-[Lean-check.txt](Lean-check.txt), [Multi-check.txt](Multi-check.txt), [Uniform-check.txt](Uniform-check.txt) and [Decision-check.txt](Decision-check.txt) record 219, 175, 166 and 101 theorem reports respectively. [Finite-check.txt](Finite-check.txt) records 99, 59 and 13 more for the finite-list libraries. [OneTwo-check.txt](OneTwo-check.txt) records 142 further inspections through v1.5.0. [Subcritical-check.txt](Subcritical-check.txt) adds 252. [Transfer-check.txt](Transfer-check.txt) adds 392, bringing the total to 1,618. The audit pairs every named theorem with its `#print axioms` output and permits only `propext`, `Classical.choice` and `Quot.sound`.
+[Lean-check.txt](Lean-check.txt), [Multi-check.txt](Multi-check.txt), [Uniform-check.txt](Uniform-check.txt) and [Decision-check.txt](Decision-check.txt) record 219, 175, 166 and 101 theorem reports respectively. [Finite-check.txt](Finite-check.txt) records 99, 59 and 13 more for the finite-list libraries. [OneTwo-check.txt](OneTwo-check.txt) records 142 further inspections through v1.5.0. [Subcritical-check.txt](Subcritical-check.txt) adds 252. [Transfer-check.txt](Transfer-check.txt) adds 392. [Lattice-check.txt](Lattice-check.txt) adds 294, bringing the total to 1,912. The audit pairs every named theorem with its `#print axioms` output and permits only `propext`, `Classical.choice` and `Quot.sound`.
 
 The finite-list tests cover all 32,768 triples of subsets of lengths one through five. The eight cases needing more than the initial computation through width 60 were checked separately through width 120. A certificate using additive closure confirms the tail in every feasible case. The program also checks 24,824 instances of the doubling inequality.
 

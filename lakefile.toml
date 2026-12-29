@@ -1,6 +1,6 @@
 name = "FirstBoundary"
-version = "1.7.0"
-defaultTargets = ["FirstBoundary", "MultiBoundary", "UniformRuns", "Decisions", "FiniteLists", "RunBlocks", "TraceTest", "SignedWalk", "Coercive", "Reflection", "CornerBounds", "LogObstruction", "LeadingTerms", "OriginEuler", "Subcritical", "JetProof", "CornerJet", "Endpoint", "MomentEquation", "AsymptoticScale", "LogTransfer", "CornerSums", "EndpointTest", "Inversion", "WalkTest"]
+version = "1.8.0"
+defaultTargets = ["FirstBoundary", "MultiBoundary", "UniformRuns", "Decisions", "FiniteLists", "RunBlocks", "TraceTest", "SignedWalk", "Coercive", "Reflection", "CornerBounds", "LogObstruction", "LeadingTerms", "OriginEuler", "Subcritical", "JetProof", "CornerJet", "Endpoint", "MomentEquation", "AsymptoticScale", "LogTransfer", "CornerSums", "EndpointTest", "Inversion", "WalkTest", "QuadrantSpace", "RapidArrays", "CornerResponse", "ColumnTest", "WeightedInverse", "MatrixDecay", "GreenEstimate"]
 
 [[lean_lib]]
 name = "FirstBoundary"
@@ -76,3 +76,24 @@ name = "Inversion"
 
 [[lean_lib]]
 name = "WalkTest"
+
+[[lean_lib]]
+name = "QuadrantSpace"
+
+[[lean_lib]]
+name = "RapidArrays"
+
+[[lean_lib]]
+name = "CornerResponse"
+
+[[lean_lib]]
+name = "ColumnTest"
+
+[[lean_lib]]
+name = "WeightedInverse"
+
+[[lean_lib]]
+name = "MatrixDecay"
+
+[[lean_lib]]
+name = "GreenEstimate"

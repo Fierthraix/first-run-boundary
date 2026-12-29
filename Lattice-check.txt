@@ -1,0 +1,415 @@
+Verification of the quadrant estimates and conditional column criterion.
+The column approximations and constant coefficient bijection are still required.
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lean revision 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+No external Lean packages. All 32 modules built from an empty Lake build directory.
+The separate Lean checks of the seven new modules gave the same axiom reports.
+audit.py accepted 1912 theorem reports. The 294 new reports appear below.
+See README.md for the reproduction commands.
+
+SHA-256 for the seven new sources
+f693457429ad0f3c3ce54d10c7fb1d83e66aa918d7aae50ba14ab5ee3fdd729c  QuadrantSpace.lean
+4e41ff98fc36a7fb1725cf7204e6079841fa8c15ce377cffead1319b2626433a  RapidArrays.lean
+8851dd3c7c35006141f6efc862776b43d24e6c1f6315ae865c4eebdbc0139c2f  CornerResponse.lean
+2c88f8333a36b0af7eda497dedaf0b11d97e2fe5e8a7ceb0df6926b268c98ec2  ColumnTest.lean
+5fdaed7f6b789e739c4657f1c212d0606195258f90f3cc671db81b38d5a933a3  WeightedInverse.lean
+5b4e59081bd5d186138b42be306fc6142ad16681852b2e5682c9b410bf2f2648  MatrixDecay.lean
+08a3d4f83cda9092e5368765d70d11bf8111ea3e817dc7b7f3be04b93dacbe50  GreenEstimate.lean
+
+python3 -B check_series.py
+Exact endpoint comparisons through 54 labels in Q(sqrt(3)).
+Widths 0 to 12, d=1: [1, 1, 5, 33, 286, 2873, 32130, 388701, 4995348, 67344925, 943892148, 13662078736, 203177787511]
+Exact checks passed for d=1..6 through 54 labels, 156 extra finite-tail tests.
+These finite tests only compare enumerations and partial sums.
+
+python3 -B check_corner.py
+Exact independent readback passed: 128 Lean constants
+9 tail weights, 42 tables, 18 ordinary and 3 mixed contractions, both totals, input jets and residues.
+
+python3 -B check_transfer.py
+Exact independent readback passed: 128 Lean constants
+9 tail weights, 42 tables, 18 ordinary and 3 mixed contractions, both totals, input jets and residues.
+Direct site sums over [0,N)^2. Positive embedding, values rounded to 16 places.
+B2 uses encoded ray tails. B2cut stops each ray just before N.
+Last three columns are upper bounds on absolute differences.
+Origin = 0.9094611963294001   g = 0.0054492987566687   B2 = 0.0001475889014768
+ N     mixed sum G_N      tail sum B2_N      cut sum B2cut      |G_N-g|    |B2_N-B2|  max ray gap
+ 1   0.0107097989687136  0.0000235496501346  0.0001386737596013     5.3e-3      1.3e-4       7.0e-3
+ 2   0.0127075438114585  0.0001322000359197  0.0001460659948062     7.3e-3      1.6e-5       1.8e-3
+ 4  -0.0009505487900951  0.0001473915066698  0.0001475871718135     6.4e-3      2.0e-7       9.4e-5
+ 8   0.0058191432917554  0.0001475888284996  0.0001475891783637     3.7e-4     7.3e-11       1.9e-7
+12   0.0054474831956753  0.0001475889014722  0.0001475889020300     1.9e-6     4.7e-15      2.8e-10
+16   0.0054489211544086  0.0001475889014768  0.0001475889014775     3.8e-7     6.5e-18      3.5e-13
+24   0.0054492987197471  0.0001475889014768  0.0001475889014768    3.7e-11     1.6e-25      4.2e-19
+32   0.0054492987568374  0.0001475889014768  0.0001475889014768    1.7e-13     8.2e-32      4.1e-25
+48   0.0054492987566687  0.0001475889014768  0.0001475889014768    4.7e-21     1.8e-46      2.9e-37
+At N=48 the fully truncated squared norm differs from B2 by at most 6.7e-40.
+4389 exact ray identities and corrected origin checked.
+Finite examples only. The computations do not establish the infinite limits.
+
+python3 -B check_endpoint.py
+gTarget = 0.005449298. Decimals truncated toward zero.
+ N     T-t         u_N         v_N        v_ref      q(tau_N)      g_N
+ 1 0.000100000 0.897685214 0.033013255 0.005310624 0.000138673 0.033151929
+ 1 0.000050000 0.897685214 0.033013255 0.005310624 0.000138673 0.033151929
+ 1 0.000000000 0.897685214 0.033013255 0.005310624 0.000138673 0.033151929
+ 2 0.000100000 0.899405719 0.003970656 0.005459537 0.000146026 0.003960417
+ 2 0.000050000 0.899405512 0.003970666 0.005459547 0.000146046 0.003960417
+ 2 0.000000000 0.899405305 0.003970676 0.005459557 0.000146065 0.003960417
+ 3 0.000100000 0.899114595 -0.004150677 0.005459417 0.000147243 -0.004160796
+ 3 0.000050000 0.899114189 -0.004150672 0.005459422 0.000147263 -0.004160796
+ 3 0.000000000 0.899113782 -0.004150667 0.005459427 0.000147282 -0.004160796
+ 4 0.000100000 0.899115436 0.007129388 0.005459423 0.000147548 0.007119263
+ 4 0.000050000 0.899115020 0.007129393 0.005459428 0.000147567 0.007119263
+ 4 0.000000000 0.899114604 0.007129399 0.005459433 0.000147587 0.007119263
+ 5 0.000100000 0.899112919 0.007697961 0.005459402 0.000147488 0.007687858
+ 5 0.000050000 0.899112495 0.007697966 0.005459407 0.000147507 0.007687858
+ 5 0.000000000 0.899112070 0.007697971 0.005459412 0.000147527 0.007687858
+ 6 0.000100000 0.899112508 0.003718284 0.005459399 0.000147556 0.003708183
+ 6 0.000050000 0.899112080 0.003718290 0.005459404 0.000147576 0.003708183
+ 6 0.000000000 0.899111652 0.003718295 0.005459410 0.000147595 0.003708183
+All 18 u_N, v_ref margins passed. At N=3 the fully finite v_N is negative.
+Finite square equations only. No claim of convergence.
+
+QuadrantSpace.lean
+'First.OneTwo.Lattice.rect_congr' depends on axioms: [Quot.sound]
+'First.OneTwo.Lattice.total_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.total_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.total_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.total_wider' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.rect_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.rect_wider' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.product_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.sq_wider' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.sq_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.site_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.sq_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.sq_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.FiniteSq.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.FiniteSq.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.FiniteSq.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Vec.ext' depends on axioms: [Quot.sound]
+'_private.QuadrantSpace.0.First.OneTwo.Lattice.sq_tolerance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.scalar_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.lim_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.QuadrantSpace.0.First.OneTwo.Lattice.finite_lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.rect_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.QuadrantSpace.0.First.OneTwo.Lattice.zero_row' does not depend on any axioms
+'First.OneTwo.Lattice.rect_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.QuadrantSpace.0.First.OneTwo.Lattice.first_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.rect_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.sq_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.sq_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.QuadrantSpace.0.First.OneTwo.Lattice.single_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.rect_spike_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.rect_spike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.sq_spike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.norm_exists' does not depend on any axioms
+'First.OneTwo.Lattice.NormLimit.lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.norm_spec' depends on axioms: [Classical.choice]
+'First.OneTwo.Lattice.rect_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.square_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.dot_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.dot_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.dot_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.dot_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.dot_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.dot_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.finite_of_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.sq_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.sq_up_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.sq_down_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.go' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.invol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.QuadrantSpace.0.First.OneTwo.Lattice.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.normJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.contractJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.contractU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.contractD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.form_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.shift_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.read_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.unit_fix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.frame_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RapidArrays.lean
+'_private.RapidArrays.0.First.OneTwo.Lattice.jpow_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.RapidArrays.0.First.OneTwo.Lattice.axis_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.RapidArrays.0.First.OneTwo.Lattice.corr_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.fix_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.RapidArrays.0.First.OneTwo.Lattice.corr_origin_mode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'First.OneTwo.Lattice.transpose_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.sq_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Rapid.fin' depends on axioms: [propext, Quot.sound]
+'First.OneTwo.Lattice.Rapid.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Rapid.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Rapid.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.rapid_spike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.fast_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.rapid_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.RapidArrays.0.First.OneTwo.Lattice.order_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.RapidArrays.0.First.OneTwo.Lattice.order_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Fast.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Fast.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.fast_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.RapidArrays.0.First.OneTwo.Lattice.cut_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.RapidArrays.0.First.OneTwo.Lattice.square_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.RapidArrays.0.First.OneTwo.Lattice.sum_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.RapidArrays.0.First.OneTwo.Lattice.base_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.RapidArrays.0.First.OneTwo.Lattice.raise_order' depends on axioms: [propext, Quot.sound]
+'_private.RapidArrays.0.First.OneTwo.Lattice.all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.fast_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.fast_jet_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.fast_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.rapid_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.rapid_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.rapid_horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.rapid_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.RapidArrays.0.First.OneTwo.Lattice.Growth.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.RapidArrays.0.First.OneTwo.Lattice.Growth.larger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.RapidArrays.0.First.OneTwo.Lattice.Growth.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.RapidArrays.0.First.OneTwo.Lattice.Growth.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.RapidArrays.0.First.OneTwo.Lattice.Growth.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.RapidArrays.0.First.OneTwo.Lattice.Growth.tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.RapidArrays.0.First.OneTwo.Lattice.Growth.cast_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.RapidArrays.0.First.OneTwo.Lattice.Growth.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.RapidArrays.0.First.OneTwo.Lattice.Growth.mild_power' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.RapidArrays.0.First.OneTwo.Lattice.Growth.mild_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.RapidArrays.0.First.OneTwo.Lattice.Growth.mild_times' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.RapidArrays.0.First.OneTwo.Lattice.Growth.bounded_weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'First.OneTwo.Lattice.mild_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.RapidArrays.0.First.OneTwo.Lattice.coord_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.wt_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.RapidArrays.0.First.OneTwo.Lattice.inv_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.RapidArrays.0.First.OneTwo.Lattice.weighted_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.inverse_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.RapidArrays.0.First.OneTwo.Lattice.transpose_number' depends on axioms: [propext]
+'_private.RapidArrays.0.First.OneTwo.Lattice.entry_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.transpose_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.RapidArrays.0.First.OneTwo.Lattice.third_eq_fix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.transposed_fix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.raw_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.RapidArrays.0.First.OneTwo.Lattice.pair_origin_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'First.OneTwo.Lattice.mixed_of_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Dual.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Dual.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Dual.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.mild_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.dual_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.dual_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.dual_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Dual.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CornerResponse.lean
+'First.OneTwo.Lattice.runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.response_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.response_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.mass_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.mass_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.CornerResponse.0.First.OneTwo.Lattice.bottom_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.bottom_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.mass_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.CornerResponse.0.First.OneTwo.Lattice.add_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.CornerResponse.0.First.OneTwo.Lattice.split_response' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.CornerResponse.0.First.OneTwo.Lattice.weight_change' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'First.OneTwo.Lattice.response_pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.response_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.embed_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.crit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.at_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.wave_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.at_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.transposed_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.residual_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.CornerResponse.0.First.OneTwo.Lattice.Point.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.tau_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.tau_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.tau_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.uniform_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.uniform_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.CornerResponse.0.First.OneTwo.Lattice.scalar_margins' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'First.OneTwo.Lattice.margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.CornerResponse.0.First.OneTwo.Lattice.Point.end_sizes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.CornerResponse.0.First.OneTwo.Lattice.Point.mass_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'First.OneTwo.Lattice.Point.tau_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.CornerResponse.0.First.OneTwo.Lattice.Point.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.interval_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ColumnTest.lean
+'First.OneTwo.Lattice.Point.exists_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.near_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.green_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.green_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.green_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.green_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.green_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.green_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.green_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.ColumnTest.0.First.OneTwo.Lattice.below_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.square_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.square_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.ColumnTest.0.First.OneTwo.Lattice.extra_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.extra_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.extra_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.drop_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.drop_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.ColumnTest.0.First.OneTwo.Lattice.spare_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.ColumnTest.0.First.OneTwo.Lattice.spare_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.ColumnTest.0.First.OneTwo.Lattice.spare_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.numerator_trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.green_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.Coefficients.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.ColumnTest.0.First.OneTwo.Lattice.Point.preserve_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'First.OneTwo.Lattice.Point.Coefficients.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.Coefficients.base_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.Coefficients.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.Coefficients.logs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.Coefficients.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+WeightedInverse.lean
+'First.OneTwo.Lattice.bounded_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.WeightedInverse.0.First.OneTwo.Lattice.ri_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.WeightedInverse.0.First.OneTwo.Lattice.ri_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.WeightedInverse.0.First.OneTwo.Lattice.ri_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.WeightedInverse.0.First.OneTwo.Lattice.ri_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.radial_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.WeightedInverse.0.First.OneTwo.Lattice.radial_wt_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.WeightedInverse.0.First.OneTwo.Lattice.ri_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.rapid_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.WeightedInverse.0.First.OneTwo.Lattice.ri_agree' depends on axioms: [propext, Quot.sound]
+'First.OneTwo.Lattice.trunc_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.trunc_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.coercive_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.rapid_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.WeightedInverse.0.First.OneTwo.Lattice.embedding_inj' depends on axioms: [propext, Quot.sound]
+'_private.WeightedInverse.0.First.OneTwo.Lattice.inverse_restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'First.OneTwo.Lattice.regular_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.regular_inverse_smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.close_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.Comparison.principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.Comparison.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.Comparison.invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.wave_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.WeightedInverse.0.First.OneTwo.Lattice.Point.Model.kill' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'First.OneTwo.Lattice.Point.Model.comparison_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MatrixDecay.lean
+'_private.MatrixDecay.0.First.OneTwo.Lattice.total_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MatrixDecay.0.First.OneTwo.Lattice.rect_interchange' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.MatrixDecay.0.First.OneTwo.Lattice.major_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MatrixDecay.0.First.OneTwo.Lattice.sum_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MatrixDecay.0.First.OneTwo.Lattice.weighted_cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.schur_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MatrixDecay.0.First.OneTwo.Lattice.total_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MatrixDecay.0.First.OneTwo.Lattice.sq_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MatrixDecay.0.First.OneTwo.Lattice.major_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.schur_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MatrixDecay.0.First.OneTwo.Lattice.cm_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MatrixDecay.0.First.OneTwo.Lattice.cm_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MatrixDecay.0.First.OneTwo.Lattice.cm_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MatrixDecay.0.First.OneTwo.Lattice.cm_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MatrixDecay.0.First.OneTwo.Lattice.cm_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MatrixDecay.0.First.OneTwo.Lattice.power_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.clipped_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MatrixDecay.0.First.OneTwo.Lattice.inputWeight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MatrixDecay.0.First.OneTwo.Lattice.coeff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MatrixDecay.0.First.OneTwo.Lattice.commEntry_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MatrixDecay.0.First.OneTwo.Lattice.pair_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.sub_of_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MatrixDecay.0.First.OneTwo.Lattice.action_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.bound_of_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.commutator_of_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MatrixDecay.0.First.OneTwo.Lattice.shifted_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MatrixDecay.0.First.OneTwo.Lattice.inv2_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MatrixDecay.0.First.OneTwo.Lattice.inv2_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MatrixDecay.0.First.OneTwo.Lattice.inv2_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MatrixDecay.0.First.OneTwo.Lattice.inv2_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MatrixDecay.0.First.OneTwo.Lattice.decay_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MatrixDecay.0.First.OneTwo.Lattice.decay_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MatrixDecay.0.First.OneTwo.Lattice.decay_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MatrixDecay.0.First.OneTwo.Lattice.decay_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Decay.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.rapid_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Moments.rapid_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Decay.rapid_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+GreenEstimate.lean
+'_private.GreenEstimate.0.First.OneTwo.Lattice.index_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.GreenEstimate.0.First.OneTwo.Lattice.cancel_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.GreenEstimate.0.First.OneTwo.Lattice.hardy_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.GreenEstimate.0.First.OneTwo.Lattice.hardy_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.GreenEstimate.0.First.OneTwo.Lattice.buffer_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.hardy_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.hardy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.GreenEstimate.0.First.OneTwo.Lattice.drop_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.GreenEstimate.0.First.OneTwo.Lattice.move_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.weighted_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.GreenEstimate.0.First.OneTwo.Lattice.Point.up_to' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.GreenEstimate.0.First.OneTwo.Lattice.Point.reciprocal_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'First.OneTwo.Lattice.Point.weighted_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.GreenEstimate.0.First.OneTwo.Lattice.rate_combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.GreenEstimate.0.First.OneTwo.Lattice.rate_remainder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'First.OneTwo.Lattice.Point.green_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.Model.budget_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.Model.budget_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.OneTwo.Lattice.Point.Model.test' depends on axioms: [propext, Classical.choice, Quot.sound]
