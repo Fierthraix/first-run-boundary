@@ -1,6 +1,6 @@
 name = "FirstBoundary"
-version = "1.6.0"
-defaultTargets = ["FirstBoundary", "MultiBoundary", "UniformRuns", "Decisions", "FiniteLists", "RunBlocks", "TraceTest", "SignedWalk", "Coercive", "Reflection", "CornerBounds", "LogObstruction", "LeadingTerms", "OriginEuler", "Subcritical", "JetProof", "CornerJet", "Endpoint"]
+version = "1.7.0"
+defaultTargets = ["FirstBoundary", "MultiBoundary", "UniformRuns", "Decisions", "FiniteLists", "RunBlocks", "TraceTest", "SignedWalk", "Coercive", "Reflection", "CornerBounds", "LogObstruction", "LeadingTerms", "OriginEuler", "Subcritical", "JetProof", "CornerJet", "Endpoint", "MomentEquation", "AsymptoticScale", "LogTransfer", "CornerSums", "EndpointTest", "Inversion", "WalkTest"]
 
 [[lean_lib]]
 name = "FirstBoundary"
@@ -55,3 +55,24 @@ name = "CornerJet"
 
 [[lean_lib]]
 name = "Endpoint"
+
+[[lean_lib]]
+name = "MomentEquation"
+
+[[lean_lib]]
+name = "AsymptoticScale"
+
+[[lean_lib]]
+name = "LogTransfer"
+
+[[lean_lib]]
+name = "CornerSums"
+
+[[lean_lib]]
+name = "EndpointTest"
+
+[[lean_lib]]
+name = "Inversion"
+
+[[lean_lib]]
+name = "WalkTest"
